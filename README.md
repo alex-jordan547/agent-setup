@@ -20,7 +20,7 @@ Créé après avoir perdu des skills lors d'un remplacement de distro WSL (2026-
 
 ## Catalogue
 
-Le catalogue contient **37 skills**. Treize sont conservées telles quelles :
+Le catalogue contient **38 skills**. Treize sont conservées telles quelles :
 `before-and-after`, `chrome-cdp`, `code-structure`, `codebase-design`, `eli5`,
 `evidence-driven-testing`, `grilling`, `handoff`, `install-anti-slop`,
 `new-feature`, `omniroute-contribution`, `prototype`, `unslop`.
@@ -36,6 +36,10 @@ Les quatorze du paquet `Leonxlnx/taste-skill` sont importées telles quelles
 `image-to-code`, `imagegen-frontend-mobile`, `imagegen-frontend-web`,
 `industrial-brutalist-ui`, `minimalist-ui`, `redesign-existing-projects`,
 `stitch-design-taste`.
+
+Une est faite maison : `films-pub`, les films pub de Vodmora et Farut (moteur de
+typo cinétique, voix, images, livraison). Ses musiques et son kit de sons restent
+hors git ; `skills/films-pub/assets/README.md` dit où les reprendre.
 
 Les 29 autres entrées et leurs ressources originales sont conservées dans
 `archive/2026-09-10/`. Elles ne sont plus synchronisées. Les recettes de motion

@@ -1,0 +1,38 @@
+# Musique et son
+
+## Musiques déjà utilisées (Pixabay, licence libre, **pas enregistrées dans Content ID**)
+
+| Fichier (`assets/music/`) | Morceau | BPM | Réglage connu (`spec.music`) | Drop |
+| --- | --- | --- | --- | --- |
+| `adrenaline-sport_kulakovka_138.99bpm.mp3` | « Adrenaline Sport », Kulakovka (Pixabay 620584) | 138,99 | `offset: 90.393` | morceau 99,03 s = temps 20 du film |
+| `sport_sub-clair_120bpm.mp3` | « Sport », Sub_Clair | 120 | `offset: 60.458` → drop au temps 16 ; `offset: 58.458` → temps 20 | morceau 68,46 s ; mesure k à 0,458 + 2k s |
+| `phonk-reel_kulakovka_114bpm.mp3` | « Phonk Reel », Kulakovka (Pixabay 614877) | 114 | `offset: 6.277` | morceau 16,80 s = temps 20 |
+
+Toujours `gain: -5.5`, `stopBeat` = arrêt net sur le logo. Le drop tombe sur le geste qui résout (« paste », le clic
+« Farut SBC », « go »), avec `cues: [[k, 'riser', .9], [k, 'drop', 1]]`.
+
+Nouvelle musique : Pixabay, vérifier sur la page du morceau l'absence du bouclier « Content ID Registered » (sinon
+YouTube et Instagram réclament la vidéo). Électro propre ou phonk, 110 à 140 BPM. Mesurer le tempo et le drop :
+`python scripts/beat_grid.py audio/music.mp3 --bpm <bpm> --window 40`. Lyria (Gemini) : 3 et 3.5 refusés sur la clé
+gratuite, le lit RealTime a été jugé « merdique » : ne pas y revenir sans le lui demander.
+
+## Film long : la musique taillée à la mesure
+
+`examples/explicatif/bed4.py` recompose « Sport » mesure par mesure jusqu'à la durée voulue (fondus de 20 ms aux
+sauts), étouffe la musique (passe-bas 420 Hz) pendant chaque problème et l'ouvre d'un coup sur la solution, d'après
+`audio/bed.json` écrit par la mise en page. `spec.music.file` pointe alors sur `audio/music.wav`, `offset: 0`.
+
+## Kit de sons (`assets/sfx/`, copié par `nouveau_film.sh`)
+
+25 sons : whoosh, whoosh_big, slash, impact, impact_big, hit, drop, riser, logo_hit, key, tick, tick_run, thock, pop,
+ding, sparkle, suck, glitch, power_down. Les blocs posent leurs propres repères ; `spec.sounds` règle le niveau par nom.
+**`hit: null` dans toute la série** : l'utilisateur trouvait ce son gênant (« comme des coups de katana » sur les mots
+qui apparaissent vite). `slash` n'est pas en cause.
+
+## Niveaux et livraison
+
+- `mix.py` vise −14 LUFS en deux passes ; une version sans musique se fait au gain du mix complet
+  (`mix.py . --no-music --gain <gain affiché> --out out/mix_nomusic.wav`, sans `--out` elle écrase `out/mix.wav`).
+  Plus livrée par défaut depuis le 2026-11-03.
+- Limiteur de crête vraie à 192 kHz (à 48 kHz une forte remontée sortait à +0,2 dBTP).
+- Mesurer chaque extrait de jeu (ebur128) pour garder les volumes égaux d'un film à l'autre.
