@@ -24,6 +24,22 @@ sauts), étouffe la musique (passe-bas 420 Hz) pendant chaque problème et l'ouv
 
 ## Kit de sons (`assets/sfx/`, copié par `nouveau_film.sh`)
 
+Produit avec **earshot** (github.com/Leonxlnx/earshot, MIT ; clone local `~/Documents/Developer/earshot`, binaire
+`~/Documents/Developer/earshot/.venv/bin/earshot`, skill `earshot` dans son dossier `skills/`). Banque de 252 sons faits
+en code, rendus par identifiant en quelques secondes, sans réseau :
+
+```bash
+earshot sfx list --kind whoosh                                     # identifiants, durées, instants de crête
+earshot sfx render whoosh_fast/crisp -o audio/sfx/whoosh_3.wav --dur 0.8 --apex 0.32   # visé sur un mouvement
+earshot sfx check audio/sfx/whoosh_3.wav                           # clics, queues coupées, saturation
+earshot kit init --preset launch -o audio/kit.json                 # calm | crisp | minimal | launch
+earshot kit render audio/kit.json --out audio/kit                  # prises + mesures (attaque, crête, fin)
+earshot timeline out/final/<film>.mp4                              # écouter le rendu : événements, synchro, loudness
+```
+Un nouveau son garde le nom d'un rôle du kit (`whoosh_3.wav`, `impact_3.wav`…) : `mix.py` fait tourner les variantes.
+Avant de dire qu'un son « va bien », le mesurer avec earshot (je n'entends pas).
+
+
 25 sons : whoosh, whoosh_big, slash, impact, impact_big, hit, drop, riser, logo_hit, key, tick, tick_run, thock, pop,
 ding, sparkle, suck, glitch, power_down. Les blocs posent leurs propres repères ; `spec.sounds` règle le niveau par nom.
 **`hit: null` dans toute la série** : l'utilisateur trouvait ce son gênant (« comme des coups de katana » sur les mots

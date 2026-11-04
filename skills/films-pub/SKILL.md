@@ -89,5 +89,5 @@ Les films complets (images, voix, rendus) restent dans leurs dossiers, à rouvri
 
 `engine/` moteur (blocs ajoutés : Footage, Buried, Phone, Breakdown, Chapter ; polices Geist et Instrument Serif) ·
 `scripts/` rendu, mixage, contrôle (moteur de base modifié : 9:16, voix, file d'attente) · `tools/` nos outils ·
-`assets/sfx` kit de 25 sons · `assets/music` 3 musiques Pixabay (ces deux dossiers sont hors git : `assets/README.md`) · `brands/` logos Vodmora et Farut ·
+`assets/sfx` kit de 25 sons faits avec earshot (MIT) · `assets/music` 3 musiques Pixabay (hors git : `assets/README.md`) · `brands/` logos Vodmora et Farut ·
 `references/` méthode et pièges.

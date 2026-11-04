@@ -1,8 +1,7 @@
 # Added by code-review-graph
 .code-review-graph/
 
-# films-pub : musiques Pixabay (pas de redistribution seule), kit de sons de provenance non vérifiée et règles privées
-# des marques (references/prive.md), gardés en local
+# films-pub : musiques Pixabay (pas de redistribution seule) et règles privées des marques (references/prive.md),
+# gardées en local ; les sons (earshot, MIT) sont versionnés
 skills/films-pub/assets/music/*.mp3
-skills/films-pub/assets/sfx/*.wav
 skills/films-pub/references/prive.md

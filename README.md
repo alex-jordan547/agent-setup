@@ -38,8 +38,8 @@ Les quatorze du paquet `Leonxlnx/taste-skill` sont importées telles quelles
 `stitch-design-taste`.
 
 Une est faite maison : `films-pub`, les films pub de Vodmora et Farut (moteur de
-typo cinétique, voix, images, livraison). Ses musiques et son kit de sons restent
-hors git ; `skills/films-pub/assets/README.md` dit où les reprendre.
+typo cinétique, voix, images, livraison). Ses sons viennent d'earshot (MIT) ; ses
+musiques Pixabay restent hors git, `skills/films-pub/assets/README.md` dit où les reprendre.
 
 Les 29 autres entrées et leurs ressources originales sont conservées dans
 `archive/2026-09-10/`. Elles ne sont plus synchronisées. Les recettes de motion
