@@ -3,7 +3,8 @@
 # Règles : l'onglet doit rester VISIBLE pendant la prise (onglet en arrière-plan = aucune image) ; masquer le nom du club
 # et le pseudo avant de filmer (mask), retirer le masque après (unmask) ; un seul screencast tenu par prise (rec.mjs).
 S=${${(%):-%x}:A:h:h}
-export CDP_PORT_FILE="$HOME/Library/Application Support/Dia/User Data/DevToolsActivePort"
+# Mac : Dia. PC : CDP_PORT_FILE vient de shell/env.sh (Chrome Windows), joignable depuis WSL seulement en réseau « mirrored ».
+export CDP_PORT_FILE="${CDP_PORT_FILE:-$HOME/Library/Application Support/Dia/User Data/DevToolsActivePort}"
 CDP=~/.agents/skills/chrome-cdp/scripts/cdp.mjs
 c(){ node $CDP "$@"; }
 # flou CSS sur les données personnelles visibles (Web App EA : nom du club, pseudo) ; ajouter les sélecteurs d'un autre site

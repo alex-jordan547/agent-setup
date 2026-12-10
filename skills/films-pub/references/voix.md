@@ -56,3 +56,18 @@ français. Ordre après une retouche : `layout4.py` → `vo_js.py` → `bed4.py`
 Une mise en page maison doit écrire les débuts **aussi dans `words.json`** (champ `start` de chaque réplique) :
 `vo_js.py` les lit là, pas dans `lines.json` ; sinon voix et sous-titres partent tous à 0 s (la maquette, elle, lit
 `lines.json` et paraît juste). `chunk(VO_CAPTIONS, max)` : `max` est un nombre de caractères (44 à 60), pas de mots.
+
+## Vérifier la prononciation à l'oreille de Whisper (série TikTok PeerBeta, 12/2026)
+
+Kokoro avale ou déforme des noms et des groupes courts sans que le texte le montre. Faire écouter chaque réplique à
+Whisper medium (transcriber d'OpenMontage) sur un extrait de 4 s en mono 16 kHz : ce que Whisper comprend, un
+spectateur le comprend. Une passe sur le fichier entier laisse tomber la réplique qui finit juste avant 30 s (fin de
+fenêtre) : pour la fin d'un film, repartir d'un point plus tardif.
+- Corrections déjà dans `FIXES` (`tools/vo_en.py`) : « Peerbeta » avec une coupure après « peer » (sinon « Pure Beta »),
+  aussi dans « peerbeta.com » ; « closed test » avec un d doublé (sinon « close test » : 8 variantes essayées, seule
+  celle-ci passe) ; « Link in bio » avec « in » accentué (sinon « Lincoln Bio ») ; « POV » épelé.
+- Vitesse par réplique : 4e champ de `lines.json` (`["v5", "…", 7.3, 0.95]`). À 1,0, « Peerbeta » donnait « Pierre Beta ».
+- Pas d'impact sonore juste sous un nom de marque ou la dernière réplique : un coup de logo de 2,6 s faisait entendre
+  « Lincoln Bio » ; coupé à 0,3 s au volume 0,35, la phrase revient.
+- Modèle de film vertical faceless (voix + vraies pages + sous-titres mot à mot) en HyperFrames :
+  `peerbeta-films/build/tiktok01-more-testing-en` (`~/Developer/peerbeta-films` sur le PC).

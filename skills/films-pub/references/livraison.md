@@ -7,6 +7,7 @@ zsh tools/livrer.sh <film 16:9> "$HOME/Library/Mobile Documents/com~apple~CloudD
 ```
 - **Une version avec son** par langue et par format (règle du 2026-11-03) : « Nom 16x9 avec son.mp4 », « Nom FR 9x16 avec
   son.mp4 »… Pas de « sans musique » ni « sans son » sauf demande explicite.
+- Sur le PC, le même iCloud est dans `/mnt/c/Users/admin/iCloudDrive/Reseaux sociaux/` (iCloud pour Windows).
 - iCloud : `Reseaux sociaux/VODMORA/` ou `Reseaux sociaux/FARUT/`, puis `Films par cible/<n Nom>/` ou `Film explicatif/`.
 - Tenir à jour `Reseaux sociaux/VODMORA/CHECKLIST.md` (calendrier X, ligne par vidéo avec la date proposée).
 - Copies pour les pubs Meta : `tools/pub_meta.sh <vidéo livrée> <sortie>.mp4` + une vignette JPEG ; Vodmora dans

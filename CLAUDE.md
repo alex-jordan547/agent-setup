@@ -77,3 +77,4 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Dia is launched through `~/Applications/Dia (CDP).app`, which starts it with `--remote-debugging-port=9222` (no approval popup) and refreshes that port file.
 - Check first with `curl -s http://127.0.0.1:9222/json/version`. If Dia is not reachable, tell the user (relaunching via `Dia (CDP)` fixes it) and fall back to Aside: read the `aside-browser` skill and run `aside guide` before use.
 - Do not use the integrated T3 browser or another browser unless the user explicitly asks.
+- On the PC (Ubuntu under WSL), Dia does not exist, and Windows Chrome is reachable over CDP from WSL only with WSL mirrored networking (not set up as of 2026-12-10). There, capture public pages with Playwright's Chromium inside WSL (`~/.cache/films-pub/node`).

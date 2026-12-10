@@ -8,7 +8,8 @@ description: Fabrique les films publicitaires et vidéos de présentation de Vod
 Méthode et outils de 9 films livrés entre le 30/10 et le 3/11/2026 (6 films par public, 1 explicatif, 2 en HyperFrames).
 Un film est un `spec.js` : des blocs posés sur la grille de temps de la musique ; le moteur (`engine/`) en fait une page
 web où chaque image est une fonction du temps, rendue image par image dans Chrome avec flou de mouvement, puis contrôlée
-(`finish.py` refuse un film qui s'arrête). `$S` = `~/.agents/skills/films-pub` (source : `~/Documents/Developer/agent-setup/skills/films-pub`, à modifier là puis `scripts/sync.sh`).
+(`finish.py` refuse un film qui s'arrête). `$S` = `~/.agents/skills/films-pub` (source : `agent-setup/skills/films-pub`, dans `~/Documents/Developer/` sur le Mac et `~/Developer/` sur le PC, à
+modifier là puis `scripts/sync.sh`).
 
 **Lire avant de commencer** : `references/methode.md` (ce que l'utilisateur attend, portes, règles de contenu),
 `references/prive.md` s'il existe (hors git : interdits à l'écran, VOD utilisables, emplacement des clips), puis la
@@ -19,6 +20,10 @@ référence de l'étape en cours. Le moteur de base est décrit en anglais dans 
 ```bash
 zsh $S/tools/setup.sh      # venv ~/.cache/films-pub/venv, Playwright, contrôle ffmpeg, espeak-ng, Kokoro, clés
 ```
+Machine de montage depuis le 10/12/2026 : le PC (Ubuntu sous WSL, RTX 3090). Il lui faut `sudo apt install zsh espeak-ng`
+(les outils sont en zsh) ; travailler et rendre dans `~`. Ce disque Linux est un fichier sur `V:` (`V:\WSL\Ubuntu-24.04`) :
+sa vraie place libre est celle de `V:` (pas celle de `df`), à regarder avant une grosse copie ou un rendu 4K.
+Whisper tourne sur la carte.
 Plus rien dans `/tmp` : les anciens environnements `/tmp/films-cv` et `/tmp/motion-vodmora-work/kvenv` sont remplacés.
 
 ## Déroulé

@@ -17,10 +17,11 @@ if [[ ! -d $C/node/node_modules/playwright ]]; then
   mkdir -p $C/node && (cd $C/node && npm init -y >/dev/null && npm install -s playwright >/dev/null)
 fi
 ok "playwright $C/node/node_modules"
-[[ -d "/Applications/Google Chrome.app" ]] && ok "Google Chrome (canal utilisé par le rendu)" || { (cd $C/node && npx playwright install chromium >/dev/null); ok "chromium de Playwright"; }
+if [[ -d "/Applications/Google Chrome.app" ]] || command -v google-chrome >/dev/null; then ok "Google Chrome (canal utilisé par le rendu)"
+else (cd $C/node && npx playwright install chromium >/dev/null); ok "chromium de Playwright"; fi
 
-for b in ffmpeg ffprobe node; do command -v $b >/dev/null && ok $b || ko "$b (brew install ffmpeg / node)"; done
-[[ -f /opt/homebrew/lib/libespeak-ng.dylib ]] && ok espeak-ng || ko "espeak-ng (brew install espeak-ng)"
+for b in ffmpeg ffprobe node; do command -v $b >/dev/null && ok $b || ko "$b (Mac : brew install ffmpeg / node ; PC : sudo apt install ffmpeg)"; done
+[[ -f /opt/homebrew/lib/libespeak-ng.dylib || -f /usr/lib/x86_64-linux-gnu/libespeak-ng.so.1 ]] && ok espeak-ng || ko "espeak-ng (Mac : brew install espeak-ng ; PC : sudo apt install espeak-ng)"
 M=~/.cache/hyperframes/tts
 [[ -f $M/models/kokoro-v1.0.onnx && -f $M/voices/voices-v1.0.bin ]] && ok "modèle Kokoro ($M)" || ko "modèle Kokoro : kokoro-v1.0.onnx et voices-v1.0.bin dans $M/models et $M/voices (github.com/thewh1teagle/kokoro-onnx, releases model-files-v1.0)"
 for k in gemini-api-key elevenlabs-api-key; do [[ -s ~/.config/extracteur/$k ]] && ok "clé $k" || ko "clé ~/.config/extracteur/$k (voix française)"; done

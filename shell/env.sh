@@ -4,7 +4,8 @@
 # chrome-cdp: under WSL, Chrome runs on the Windows side; point the skill at
 # its DevToolsActivePort. On macOS/Linux the skill auto-detects the profile.
 if [ -f /proc/version ] && grep -qi microsoft /proc/version 2>/dev/null; then
-  export CDP_PORT_FILE="/mnt/c/Users/Alex Jordan/AppData/Local/Google/Chrome/User Data/DevToolsActivePort"
+  # Windows Chrome listens on Windows localhost: WSL reaches it only with networkingMode=mirrored in .wslconfig.
+  export CDP_PORT_FILE="/mnt/c/Users/admin/AppData/Local/Google/Chrome/User Data/DevToolsActivePort"
 fi
 
 # Terminal QoL — each line no-ops if the tool isn't installed on this machine.

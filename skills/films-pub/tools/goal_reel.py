@@ -2,7 +2,7 @@
 import subprocess, sys, os, tempfile
 from PIL import Image, ImageDraw, ImageFont
 TMP = tempfile.mkdtemp(); os.chdir(sys.argv[1]); SRC = sys.argv[2] if len(sys.argv) > 2 else 'clips'; OUT = sys.argv[3] if len(sys.argv) > 3 else 'bobine-buts-marques.mp4'
-font = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 64)
+font = ImageFont.truetype(next(p for p in ('/System/Library/Fonts/Supplemental/Arial Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)), 64)
 parts = []
 for f in sorted(os.listdir(SRC)):
     n = f[:2]
