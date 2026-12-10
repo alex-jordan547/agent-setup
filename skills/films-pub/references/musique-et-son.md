@@ -7,6 +7,15 @@
 | `adrenaline-sport_kulakovka_138.99bpm.mp3` | « Adrenaline Sport », Kulakovka (Pixabay 620584) | 138,99 | `offset: 90.393` | morceau 99,03 s = temps 20 du film |
 | `sport_sub-clair_120bpm.mp3` | « Sport », Sub_Clair | 120 | `offset: 60.458` → drop au temps 16 ; `offset: 58.458` → temps 20 | morceau 68,46 s ; mesure k à 0,458 + 2k s |
 | `phonk-reel_kulakovka_114bpm.mp3` | « Phonk Reel », Kulakovka (Pixabay 614877) | 114 | `offset: 6.277` | morceau 16,80 s = temps 20 |
+| `brazilian-phonk_sub-clair_130bpm.mp3` | « Brazilian Phonk », Sub_Clair (Pixabay 571897), film 5 Gauntlet | 130 | `offset: 31.807` (drop au temps 28) | morceau 44,73 s, creux de 30 à 44 s avant |
+| `sport-phonk_sub-clair_130bpm.mp3` | « Sport Phonk », Sub_Clair (Pixabay 571905), aimée, gardée pour un prochain film | 130 | `offset: 3.187` (drop au temps 28) | morceau 16,11 s, intro calme avant |
+| `rage-beat_kulakovka_145bpm.mp3` | « Rage Beat », Kulakovka (Pixabay 620530) | 145 | drop au temps 32 : `offset: 57.059` | morceau 70,30 s |
+| `active-sport_kulakovka_160bpm.mp3` | « Active Sport », Kulakovka (Pixabay 618585) | 160 | énergie constante, pas de vrai drop ; 40,46 s au temps 36 : `offset: 26.96` | — |
+| `action-trailer_kulakovka_88bpm.mp3` | « Action Trailer », Kulakovka (Pixabay 620551) | 88 | grille faible (0,53), coups toutes les ~11 s ; 30,54 s au temps 20 : `offset: 16.904` | style bande-annonce |
+
+Les 5 dernières sont sans Content ID (vérifié page par page le 2026-11-15) ; l'utilisateur les garde pour d'autres films.
+Maquettes voix + musique pour choisir : `film5-gauntlet/layout.py` (drop sur un mot) + `vo_preview.py` (fermer
+l'entrée standard de ffmpeg dans une boucle `while read` : `</dev/null`).
 
 Toujours `gain: -5.5`, `stopBeat` = arrêt net sur le logo. Le drop tombe sur le geste qui résout (« paste », le clic
 « Farut SBC », « go »), avec `cues: [[k, 'riser', .9], [k, 'drop', 1]]`.

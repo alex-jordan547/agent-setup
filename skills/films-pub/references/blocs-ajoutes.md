@@ -77,3 +77,19 @@ export default {
   au plus (finish.py exclut 4,5 s).
 - Le moteur ignore le zoom des plans en vertical (1,04) sauf `zv` ; `panV` se règle par plan.
 - Rendu : `FILM_H=3413 python render.py <film>-916 --res 916` → 1080x1920. Son : le `mix.wav` du 16:9.
+- Prises bureau en 9:16 (film Gauntlet, `~/farut/films/build/film5-gauntlet-916/spec.js`) : sous-classe `VFootage` qui
+  centre chaque plan sur un point `v: { f: [x, y], z }` dans les deux sens (crop horizontal + zoom et décalage vertical
+  bornés aux bords de l'image) ; table `V[scène][seg]` dans l'enveloppe, le spec 16:9 reste intact. Version française :
+  copier le même spec.js dans `<film>-fr-916` (mêmes scènes).
+  Une colonne 9:16 ne montre qu'un tiers de l'écran : un plan gris ou une fenêtre presque vide « s'arrête » pour
+  `holds.py` (pixels qui changent de plus de 24 niveaux, image réduite à 320×180) même avec un glissement rapide. Ce qui
+  marche : `pan` par seg en objectPosition (420 px/s par défaut, 800 à 1000 sur les plans difficiles) et des coupes sur
+  le temps vers une zone contrastée de l'interface (boutons blancs, panneau de droite, colonne des réglages), table
+  `CUTS[scène] = [[temps, cadrage]]` qui reprend la prise en temps réel ; un trou de plus de 0,9 s entre deux mots en
+  appelle une. Pas de mot blanc sur un bouton blanc : décaler `f[1]`. Tester un extrait (`render.py --from 0 --to 240
+  --out …` puis `holds.py <extrait> .4 <bpm>`) avant le rendu complet.
+- Film d'app (tutoriel du 6/11, `films-tuto-2026-11-06/tuto-en-916/spec.js`) : les scènes Footage reçoivent des segs
+  propres au 9:16 (prises téléphone `m-*`, même minutage par mot que le 16:9) et une sous-classe de Footage à caméra
+  douce (1,2 % de poussée, 0,3° de roulis) : les marges de l'app font 4 % de la largeur, au-delà de 1,06 de zoom le texte
+  est coupé (`zv: 1`, `push: .005`). Un plan bureau restant se recadre sur la colonne utile (`fx`, `pan: 0`). Sous-titres
+  sur l'écran de l'app : halo sombre (`.vertical .capw { text-shadow }` dans index.html).

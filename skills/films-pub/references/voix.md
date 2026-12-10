@@ -53,3 +53,6 @@ pose chaque chapitre sur une mesure et chaque solution sur un temps à partir de
 `lines.json`/`words.json` (débuts), `timeline.js` (repères et temps de chaque mot) et `audio/bed.json`. Le spec lit
 `timeline.js` et `lang.js` ([réplique, indice du mot, décalage] de chaque mot claqué) : la même spec sert l'anglais et le
 français. Ordre après une retouche : `layout4.py` → `vo_js.py` → `bed4.py` → `mix.py` → rendu.
+Une mise en page maison doit écrire les débuts **aussi dans `words.json`** (champ `start` de chaque réplique) :
+`vo_js.py` les lit là, pas dans `lines.json` ; sinon voix et sous-titres partent tous à 0 s (la maquette, elle, lit
+`lines.json` et paraît juste). `chunk(VO_CAPTIONS, max)` : `max` est un nombre de caractères (44 à 60), pas de mots.
