@@ -3,7 +3,9 @@
 # Règles : l'onglet doit rester VISIBLE pendant la prise (onglet en arrière-plan = aucune image) ; masquer le nom du club
 # et le pseudo avant de filmer (mask), retirer le masque après (unmask) ; un seul screencast tenu par prise (rec.mjs).
 S=${${(%):-%x}:A:h:h}
-# Mac : Dia. PC : CDP_PORT_FILE vient de shell/env.sh (Chrome Windows), joignable depuis WSL seulement en réseau « mirrored ».
+# Mac : Dia. PC (WSL) : le Chrome Windows « Chrome CDP » (profil à part, jamais de fenêtre Autoriser),
+# lancé par `schtasks.exe /run /tn "Chrome CDP"` et joignable grâce au réseau WSL « mirrored ».
+[[ -z $CDP_PORT_FILE ]] && grep -qi microsoft /proc/version 2>/dev/null && CDP_PORT_FILE=/mnt/c/Users/admin/AppData/Local/ChromeCDP/DevToolsActivePort
 export CDP_PORT_FILE="${CDP_PORT_FILE:-$HOME/Library/Application Support/Dia/User Data/DevToolsActivePort}"
 CDP=~/.agents/skills/chrome-cdp/scripts/cdp.mjs
 c(){ node $CDP "$@"; }
