@@ -51,10 +51,9 @@ rec_stop dce1 && unmask             # -> $OUT/dce1.mp4 (30 i/s, taille de la fen
 ```
 - L'onglet doit rester **visible** au premier plan dans Dia (en arrière-plan, le screencast n'envoie aucune image).
 - Ne jamais recharger l'onglet FUT ni l'extension de l'utilisateur. Espacer les actions EA ; arrêter au premier
-  ralentissement. Gestes irréversibles (valider une DCE, acheter des cartes, mettre en vente) : demander pour chaque
-  tournage. Le 2026-11-02, il avait autorisé ce tournage-là seulement : valider des DCE parmi les moins chères et
-  quelques achats d'Album. Jamais de mise en vente sans accord ; rien de ce que liste `references/prive.md` à l'écran. Remettre l'état du club après chaque
-  prise (DCE vidée, rien laissé en vente).
+  ralentissement. Ne procéder à un geste irréversible que si l’autorisation déjà donnée couvre précisément
+  ce geste et ce tournage. Sinon utiliser un plan sans engagement. Respecter les exclusions de `references/prive.md`.
+  Rétablir la vue initiale sans effacer l’équipe, les choix ou les réglages de l’utilisateur.
 - Masque CSS : `.view-navbar-clubinfo-name` (club) et `.tileContent .username` (pseudo).
 - Séquences : `python tools/footage_rush.py <film> footage.json --rushes <dossiers> --patch <w,h,y,y>`
   (`{nom: [prise, début, fin, y0, fps]}` ; le patch recouvre l'entrée de menu à cacher ; mesures dans `references/prive.md`, à refaire si la fenêtre change).
@@ -97,3 +96,18 @@ rec_stop dce1 && unmask             # -> $OUT/dce1.mp4 (30 i/s, taille de la fen
   après chaque navigation.
 - **La progression d'une analyse montre des détails privés** (liste dans `references/prive.md`) : zoomer sur le haut du
   panneau et repeindre ces zones dans les images (couleur du panneau prise à côté), en vérifiant une image patchée.
+
+## Preuves de tournage et cas limites
+
+- Joindre au lot un relevé des plans (fichier, langue, résolution native, intervalle utile, libellé, chiffres,
+  provenance et éventuelle limite). Noter les masques et l’état initial à rétablir. Vérifier le premier et le
+  dernier plan après recadrage. Un changement de vue, une infobulle ou un indicateur survolé peut révéler un nom.
+- Pour un mouvement, demander une prise continue avec un peu de marge avant et après le geste, si possible
+  à 60 i/s sans barre de navigateur. Pour un prix ou un bouton, préférer un PNG natif avec une vue de contexte.
+  Livrer aussi sur la machine de montage quand la synchronisation iCloud est incertaine.
+- Dans la Web App, ouvrir un défi peut déclencher un calcul et « New » peut enregistrer immédiatement.
+  En l’absence de packs, un panneau de règles commun ne prouve pas une ouverture. Préciser le statut de la
+  prise dans le relevé et adapter la formulation. Pour les dialogues, aucun gestionnaire d’achat actif.
+- Sur mobile, une reproduction est possible si l’utilisateur l’a autorisée pour ce projet ou cet écran.
+  S’appuyer sur l’interface et les libellés existants, identifier l’illustration et ne jamais lui attribuer une
+  opération réelle. Cette exception ne s’étend pas à la Web App connectée.

@@ -61,3 +61,32 @@ qui apparaissent vite). `slash` n'est pas en cause.
   Plus livrée par défaut depuis le 2026-11-03.
 - Limiteur de crête vraie à 192 kHz (à 48 kHz une forte remontée sortait à +0,2 dBTP).
 - Mesurer chaque extrait de jeu (ebur128) pour garder les volumes égaux d'un film à l'autre.
+
+## Mixage sur une chronologie locale
+
+Sur le moteur web, régler `spec.music` sur le tempo mesuré. Avec une composition originale, décommenter
+par exemple `music: { file: 'audio/original.wav', offset: 0, stopBeat: 32, gain: -5.5 },` une fois la piste créée.
+Le modèle de démarrage a 42 temps à 168 BPM. Adapter ensemble son tempo, ses scènes et la durée de la musique.
+
+Pour un montage par code hors du moteur web, exporter un JSON au lieu d’ouvrir le navigateur.
+Le champ `dur` est en secondes, comme les débuts de prises. Les chemins sont relatifs au dossier du film.
+Fournir musique et effets isolés, prêts à partir de zéro, et les WAV des prises dans `audio/vo/`.
+Pour une pause réservée aux effets, placer le silence dans la musique et ne pas y caler de réplique.
+
+```json
+{
+  "bpm": 120, "dur": 30,
+  "music": {"file": "audio/music.wav", "gain": -2.5},
+  "effects": "audio/effects.wav", "effectsGain": -3,
+  "vo": {"lines": [["intro", 0.25], ["demo", 3.05]], "over": 10, "duckMusic": 8, "duckSfx": 7}
+}
+```
+
+```bash
+"$P" "$S/scripts/mix.py" "$film" --timeline "$film/son.json" --out "$film/out/vo-music.wav"
+"$P" "$S/scripts/mix.py" "$film" --timeline "$film/son.json" --no-music --out "$film/out/vo-sfx.wav"
+```
+
+Pour la musique et les effets sans voix, utiliser `--no-voice`. Pour les effets seuls, combiner les deux options.
+Donner à chaque variante son propre `--out`. Si aucune musique n’existe, omettre `music` du JSON. Écouter les marges
+les plus faibles et corriger à la source l’effet qui masque une syllabe. Le mixeur signale une voix muette ou coupée.

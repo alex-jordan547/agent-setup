@@ -11,7 +11,7 @@ def load(path, ss=0, t=None):
 mus = np.zeros((N, 2), np.float32); m = load(f'{film}/audio/music.mp3', OFF, DUR); mus[:len(m)] = m[:N]
 stop = int(STOP * BEAT * SR); mus[stop:] *= np.exp(-np.arange(N - stop) / (.08 * SR))[:, None]
 vo = np.zeros((N, 2), np.float32)
-for lid, text, start in json.load(open(f'{film}/audio/vo/lines.json')):
+for lid, text, start, *opt in json.load(open(f'{film}/audio/vo/lines.json')):
     a = load(f'{film}/audio/vo/{lid}.wav'); s = int(start * SR); vo[s:s + len(a)] += a[:N - s]
 env = np.convolve((np.abs(vo[:, 0]) > 1e-3).astype(np.float32), np.ones(int(.25 * SR)) / int(.25 * SR), 'same')
 duck = 10 ** (-9 * np.clip(env * 3, 0, 1) / 20)

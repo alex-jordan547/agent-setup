@@ -32,7 +32,14 @@ Liens : Vodmora `vodmora.com/en` pour l'anglais (la racine sert le français), l
 `LIENS-SUIVIS.md` ; Farut la page de l'outil (`farut.app/fr/solveur-dce/`…). Chiffres : `SPEED` (Vodmora) ou la prise.
 Modèle complet : `~/farut/films/livraison-2026-11-02/1 Joueurs de DCE/Textes de publication FR.md`.
 
-## Réponse à l'utilisateur
+## Livraison et réponse
 
-Lister les fichiers livrés (chemin iCloud), la durée, ce qui a changé depuis sa dernière remarque, et donner les textes
-dans la réponse. Proposer les créneaux libres de la marque si une programmation est souhaitée. Demander son accord avant tout envoi ou programmation dans Postiz. Consulter les paramètres locaux dans `prive.md` quand ce fichier existe. Vérifier la file et le lien de chaque publication autorisée.
+- Regrouper les formats demandés, la couverture, les sous-titres séparés si utiles et les textes. Pour une
+  série, ajouter une planche numérotée, un index des fichiers et un calendrier si demandé. Une archive de
+  montage contient le code, la chronologie, les prises réutilisables et les licences. Exclure les secrets,
+  comptes, rushes non masqués, environnements, journaux et scripts d’envoi.
+- Conserver le master approuvé à part. Recalculer les SHA-256 après chaque correction, vérifier les copies
+  dans le dossier iCloud de la marque. Distinguer la copie locale vérifiée de la synchronisation distante.
+- Donner les liens directs, la durée, la langue et les différences utiles. Pour plusieurs versions, nommer
+  les éléments audibles. Fournir les textes dans un fichier à copier si leur volume alourdit la réponse.
+  Si l’utilisateur demande la programmation, suivre [Postiz](postiz.md) dans le périmètre convenu.

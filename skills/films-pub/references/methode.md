@@ -1,68 +1,53 @@
-# Méthode : du sujet au film validé
+# Du sujet au film validé
 
-## Ce que l'utilisateur attend (appris sur 9 films, 30/10 au 3/11/2026)
+## Repérage
 
-- **Problème → solution.** Chaque film part du problème d'un public précis, puis montre comment le produit le résout.
-  Montée de la musique = le problème ; drop = la solution ; puis la preuve chiffrée et l'appel (site, gratuit).
-  Un film qui mélange deux publics dilue le message en 40 s : **un film par public**.
-- **Montrer le vrai produit et le vrai jeu.** Le premier film Vodmora vendait des clips de buts sans jamais montrer un
-  but : refusé (« il manque un truc, pas trop cohérent, on s'est focus sur les cinématiques »). Toujours de vraies images :
-  vrais buts de vraies VOD, vraie Web App filmée, vraies captures du site en prod.
-- **Une voix off porte l'histoire.** Les mots à l'écran sont les mots dits, posés sur le temps où ils sont dits.
-- **Cohérence des chiffres.** Pas « YOU SCORED » puis 32 buts dont 11 encaissés ; pas « 4 h » puis « 2 h → 33 s » sans lien.
-  Relire le script comme un spectateur qui vérifie chaque phrase.
-- **Expliquer, pas seulement montrer** (coachs) : « pourquoi chaque but est encaissé » → bloc Breakdown, raison figée
-  sur l'image qui la prouve. La raison vient de l'utilisateur ou se lit sur les images ; la faire confirmer.
+1. Délimiter la marque, le public, la période, la langue et le format à partir de la demande et du travail en cours.
+   Pour une nouveauté, croiser notes de version, état effectivement livré et plan montrant la fonctionnalité.
+   Un commit seul ne confirme ni la mise en ligne ni l’accès gratuit.
+2. Comparer aux publications du compte, aux brouillons, à la file Postiz et aux films locaux. Chercher aussi
+   les synonymes (DCE / SBC), le geste montré et le résultat. Une publication d’ensemble et une démonstration
+   détaillée peuvent justifier deux angles. Si l’historique est partiel, donner la période réellement vérifiée.
+3. Classer par intérêt immédiat, force de la preuve visuelle, nouveauté et date de péremption. Livrer, selon la
+   demande, une sélection courte ou un lot prêt à tourner. Donner priorité aux stats hebdomadaires et contenus
+   temporaires sur les tutoriels durables. Vérifier à nouveau les dates et les liens avant programmation.
+4. Pour chaque idée, garder dans le projet l’accroche, la question du public, le geste, le résultat visible,
+   la source datée et ses limites. Recalculer les chiffres. Distinguer une valeur affichée, une simulation
+   arithmétique et un résultat réellement obtenu. Un écran « Unlimited » ne prouve aucun quota gratuit.
 
-## Formats déjà faits (à reproduire)
+## Validation et autonomie
 
-| Format | Durée | Structure | Exemple |
-| --- | --- | --- | --- |
-| Film par public | 40 à 60 s, 70 à 100 temps | accroche (vrai but ou vrai écran) → problème en 3-4 répliques → drop sur le geste qui résout → preuve mesurée → logo + URL | `examples/par-cible-vodmora` (coachs, Breakdown), `examples/par-cible-farut` (DCE) |
-| Film explicatif | 2 min 30-40 | intro (5 min → 1 h) → « STOP CLICKING » → « Farut est une extension » → 7 chapitres (carte PROBLEM 0n/07, problème en gris + musique étouffée, solution en couleur sur le temps) → « and more » → fin | `examples/explicatif` |
-| Déclinaison FR | même durée | même spec, textes traduits, voix française à deux voix | `examples/par-cible-farut-fr` |
-| Déclinaison 9:16 | même durée | même son, scène haute (3413 px), cadrage par plan | `examples/vertical-916` |
+- En conception accompagnée, proposer l’angle, les répliques numérotées puis le choix des prises. Faire écouter
+  la maquette quand le timbre ou une prononciation reste à choisir. Montrer les plans clés ou un premier montage
+  avant de multiplier un traitement encore incertain.
+- Si l’utilisateur a validé, confié le montage complet ou demandé toute une série, poursuivre les étapes couvertes
+  sans redemander les mêmes accords. Tester le pilote en interne et avancer sur les épisodes indépendants.
+  Commencer directement en vertical si c’est le format demandé. Respecter les variantes explicitement demandées.
+- Si une image doit être remplacée, chercher un autre plan réel qui démontre la même chose. Distinguer capture,
+  aperçu inactif, données de démonstration et illustration autorisée. [Cas de capture](images.md).
+  Signaler précisément le point restant à résoudre et continuer ce qui peut l’être.
+- Un extrait de référence sert à comprendre le rythme et la mise en scène. Vérifier son usage promotionnel avant
+  de réutiliser des pixels, une personne ou un son. À défaut, créer un geste original, des gants animés ou une
+  interaction produit. Garder les justificatifs avec les sources privées. Vérifier toute restriction signalée.
 
-Publics déjà couverts : Vodmora créateurs/streamers, coachs Club Pro, coachs 1v1 (FUT Champions, Rivals) ;
-Farut joueurs de DCE, achat et vente en lot, Album, film explicatif. Restent pour Vodmora : joueurs qui veulent
-progresser, gardiens Club Pro (ne pas promettre « tous les arrêts » ni un montage des arrêts).
+## Contenu par marque
 
-## Les portes (ne pas construire ni rendre sans l'accord de l'utilisateur, sauf s'il dit « gère tout »)
+| Marque | Preuve à chercher | Précautions |
+| --- | --- | --- |
+| Farut | Dans la Web App, cadrer le chemin, le réglage puis son effet sur une carte, une équipe ou un solde. Pour un Short explicatif, viser 25 à 30 s sauf demande différente. | Flouter club et pseudo. Lire les exclusions locales avant capture. Ne pas promettre « seulement tes joueurs » si l’équipe contient des concepts. Indiquer l’indépendance vis-à-vis d’EA dans les légendes. |
+| Vodmora | Commencer par une vraie action ou réaction et montrer le résultat du montage sur la même action. Pour un coach, figer le moment qui montre la cause, la confirmer si elle est ambiguë. | Statistiques tirées de la source autorisée ou du récapitulatif filmé. Séparer buts marqués et encaissés. Masquer compteur interne et statut de développement. Garder la méthode d’analyse confidentielle. Éviter les penalties isolés. Proposer une bobine numérotée quand il faut choisir les buts. |
+| SpotXI | Une question de recrutement ou une statistique lisible. Montrer l’effectif, la période, le type de match et la carte ou commande qui mène à la réponse. | Distinguer données de démo et performance publique. Ne pas mélanger matchs amicaux et classement général. Respecter les noms masqués. |
+| Peerbeta | Montrer un problème de test reproductible, l’action d’un testeur et le rapport qui aide le développeur. | Vérifier les sources officielles pour les politiques de plateforme, dates, catégories de comptes et versions concernées. Dater l’exemple, distinguer annonce et entrée en vigueur. Aucune promesse d’approbation. |
 
-1. **Sujet et angle** : public, problème, solution, preuve (chiffres de `SPEED` côté Vodmora, mesurés sur la prise côté
-   Farut). Proposer le script de la voix off en clair (FR ou EN) avec les répliques numérotées.
-2. **Images** : bobine numérotée des buts (il choisit les numéros), ou liste des prises à filmer avec les gestes
-   irréversibles signalés (valider une DCE, acheter, mettre en vente : son accord, ou une autorisation déjà donnée).
-3. **Maquette son** : `vo_preview.py` (musique + voix placées) → il écoute avant le montage.
-4. **Brouillon** : planches de plans (`snap.py`) puis rendu 1080 du 16:9. Retours → corriger → re-rendre.
-5. **Validation** du 16:9 anglais, puis FR et 9:16 (il valide chaque nouveau format au moins une fois).
-6. **Livraison** iCloud avec les textes de publication (voir `livraison.md`).
+## Récit et formats longs
 
-Quand il dit « gère tout sans ma validation », aller jusqu'aux versions complètes demandées, puis lui montrer.
+Un public et une idée principale. Rendre l’intérêt visible dès le premier plan. La voix explique le geste,
+la typographie souligne ce qu’on entend, les sous-titres suivent les mots. Laisser une respiration pour lire
+un prix, un libellé ou une différence. Afficher l’appel final dans la langue du film.
 
-## Règles de contenu
-
-- **Vodmora** :
-  - chiffres seulement depuis `SPEED` (dépôt Extracteur) ; jamais la méthode (pas de modèle, d'OCR ni de pipeline) ;
-  - écarter les penalties seuls ;
-  - je ne sais pas juger un beau but sur images fixes : bobine numérotée, il choisit ;
-  - captures du site en prod dans la langue du film (la langue du compte prime, la remettre après) ; masquer le compteur
-    d'analyses et « Unlimited (dev) ».
-- **Farut** :
-  - jamais à l'écran ce que liste `references/prive.md` (hors git, à lire avant tout tournage Farut) ;
-  - flouter le nom du club et le pseudo pendant la prise ;
-  - ne jamais dire « avec tes seuls joueurs » si la solution contient des concepts ;
-  - chiffres lus sur la prise : 1 260 points, pas 1 300 ;
-  - l'app Android est citée, pas filmée ;
-  - mentions : « indépendant, non affilié à Electronic Arts ».
-- **Pubs Meta** : rien de ce que liste `references/prive.md`, pas de nom de club ni de pseudo ; pas de promesse que le produit ne tient pas.
-- **Textes animés** en anglais en majuscules, une idée par temps ; en français mêmes règles, espaces insécables
-  avant « : ? ! ; » (vo_fr.py les colle déjà dans les sous-titres).
-
-## Dossiers des films existants (à rouvrir plutôt que repartir de zéro)
-
-- Vodmora : `~/Documents/Developer/Extracteur-Buts-Twitch/.data/films-cibles-2026-10-31/` (film1 à film3, `-fr`, `-916`,
-  `goals*/`, `captures*/`, `revue/`).
-- Farut : `~/farut/films/build/` (film1-dce, film2-bulk, film3-album, film4-explainer, chacun `-fr`, `-916`, `-fr-916`),
-  prises dans `~/farut/films/rushes-2026-11-0x/`, textes dans `~/farut/films/livraison-2026-11-0x/`.
-- Film de présentation Vodmora et films Speed vs Palmer : HyperFrames, voir `hyperframes.md`.
+- Film par public, 40 à 60 s. Accroche, problème en quelques répliques, geste sur l’accent musical, preuve et URL.
+  Les exemples `par-cible-vodmora` et `par-cible-farut` utilisent Breakdown et Footage.
+- Explicatif, environ 2 min 30. Chapitres courts, problème puis résolution dans le même contexte.
+  `examples/explicatif/layout4.py` calcule le minutage à partir de la voix.
+- Reprises antérieures dans `~/Documents/Developer/Extracteur-Buts-Twitch/.data/films-cibles-2026-10-31/`
+  et `~/farut/films/build/`. Pour les lancements et les mini-séries, voir [création](creation.md).

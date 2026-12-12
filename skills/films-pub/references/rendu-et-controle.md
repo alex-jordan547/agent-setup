@@ -40,3 +40,21 @@ $P $K/finish.py ../<film>-916 --video ../<film>-916/out/video_916.mp4 --audio ou
 - Captures de pages publiques : contexte de navigateur isolé, déconnecté. Les pages d'aide Google demandent un user-agent
   de bureau en 360×640 ×3, sinon Google sert la mise en page mobile à marges de 24 px. Le `clip` de
   `Page.captureScreenshot` est en coordonnées du document (ajouter `scrollY`).
+
+## Vérifier les fichiers effectivement livrés
+
+Pour tout moteur, contrôler dimensions, orientation, cadence, durée image et son, première et dernière image
+et décodage intégral. Pour un lancement de 30 s à 60 i/s, attendre 1 800 images dans chacun des deux cadres.
+Viser environ −14 LUFS intégrés et au plus −1 dBTP après AAC pour les versions parlées. Relire les crêtes
+avec `ffmpeg -i film.mp4 -af ebur128=peak=true -f null -`. Écouter aussi sur un haut-parleur mono.
+Une piste d’effets seule peut être plus calme. Ne pas densifier les silences intentionnels pour atteindre une cible.
+
+- Examiner les entrées, contacts, transitions et sorties de plans. Relire noms, montants, données privées et
+  sous-titres sur l’image finale. Contrôler en mode muet puis avec le son. Examiner les arrêts signalés par
+  les outils de mouvement. Respecter les temps de lecture et la signature au lieu de créer une agitation artificielle.
+- Une empreinte identique du flux vidéo confirme une retouche purement audio. Pour une compression de transport,
+  comparer la même chronologie avec `ffmpeg -i original.mp4 -i copie.mp4 -lavfi ssim -an -f null -`
+  si les dimensions sont identiques. Relire les textes fins et les passages complexes. Comparer les pistes qui
+  devaient rester identiques avec `ffmpeg -v error -i film.mp4 -map 0:a:0 -c copy -f hash -hash sha256 -`.
+- Les versions avec et sans musique doivent différer à l’écoute. Croiser vertical et horizontal à son identique.
+  Les contrôles de [versions.py](../tools/versions.py) complètent la relecture.

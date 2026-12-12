@@ -1,14 +1,15 @@
 // spec.js: a 15 s starter. Replace the words, the palette and the name; keep the shape until it works,
-// then change blocks. Every number is a beat (60 / bpm seconds). Blocks and options: references/blocks.md.
+// then change blocks. Every number is a beat (60 / bpm seconds). Blocks and options: references/base-blocks.md.
 import { Words, Strike, Hero, Logo } from './blocks.js';
 
 export default {
+  logo: 'logo.svg',
   title: 'Product',                       // REPLACE: the film's name (used for file names)
-  bpm: 170, beats: 42, fps: 60,           // set bpm to the music's measured tempo (scripts/beat_grid.py)
+  bpm: 168, beats: 42, fps: 60,           // set bpm to the music's measured tempo (scripts/beat_grid.py)
   palette: { bg: '#0D0F14', paper: '#F2F0EA', accent: '#3D7BFF', hot: '#1F5BFF', ink: '#12141A' },   // REPLACE: brand colours
   hud: 'PRODUCT  ·  LAUNCH', hudOut: [39, 41],
   // music: { file: 'audio/music.mp3', offset: 0, stopBeat: 32 },   // after beat_grid.py: offset puts the drop where you want it
-  sounds: {},
+  sounds: { hit: null },
   cues: [],
 
   scenes: [

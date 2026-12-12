@@ -1,4 +1,4 @@
-# mix.py <film folder> [--out out/mix.wav] [--lufs -14] [--no-music]
+# mix.py <film folder> [--out out/mix.wav] [--lufs -14] [--no-music] [--no-voice] [--timeline film.json]
 # The film's soundtrack: the music bed from spec.music, plus a sound effect on every cue the blocks registered
 # (whips, slams, typing, pops...), placed from the film's own cue list. Sounds come from <film>/audio/sfx/:
 # one file per kit name (whoosh.wav, impact.mp3, key_1.wav, key_2.wav... variants rotate). The core kit is 12 sounds;
@@ -10,18 +10,27 @@ from filmserver import serve
 here = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument('film'); ap.add_argument('--out'); ap.add_argument('--lufs', type=float, default=-14)
 ap.add_argument('--no-music', action='store_true'); ap.add_argument('--kit')
+ap.add_argument('--no-voice', action='store_true', help='omit narration and its ducking')
+ap.add_argument('--timeline', help='local JSON from the edit instead of a browser spec')
 ap.add_argument('--gain', type=float, help='apply this gain (dB) instead of normalising: a --no-music mix at the full mix\'s gain, so voice and effects keep their level')
 a = ap.parse_args()
-url, srv = serve(a.film)
-info = json.loads(subprocess.run(['node', os.path.join(here, 'info.mjs')], env={**os.environ, 'FILM_URL': url}, capture_output=True, text=True, check=True).stdout)
-srv.shutdown()
+if a.timeline:
+    with open(a.timeline) as timeline:
+        info = json.load(timeline)
+    info.setdefault('cues', [])
+else:
+    url, srv = serve(a.film)
+    try:
+        info = json.loads(subprocess.check_output(['node', os.path.join(here, 'info.mjs')], env={**os.environ, 'FILM_URL': url}))
+    finally:
+        srv.shutdown()
 SR = 48000; BEAT = 60 / info['bpm']; dur = info['dur'] + .6
 kit = a.kit or os.path.join(a.film, 'audio', 'sfx')
 out = a.out or os.path.join(a.film, 'out', 'mix.wav'); os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 AUDIO = ('.wav', '.mp3', '.m4a', '.aif', '.aiff', '.flac')
 
 def decode(p):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], check=True, stdout=subprocess.PIPE).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
 cache = {}
 def sound(name):
@@ -59,6 +68,8 @@ N = int(dur * SR); sfx = np.zeros((N, 2), np.float32)
 def place(x, start, g):
     s = int(round(start * SR)); lo, hi = max(0, s), min(N, s + len(x))
     if hi > lo: sfx[lo:hi] += x[lo - s:hi - s] * g
+if info.get('effects'):
+    place(decode(os.path.join(a.film, info['effects'])), 0, 10 ** (info.get('effectsGain', 0) / 20))
 count, missing = {}, set()
 for c in info['cues']:
     name, t, gain = c['name'], c['t'], c.get('gain', 1)
@@ -84,7 +95,7 @@ music = np.zeros((N, 2), np.float32)
 m = info.get('music') or {}
 if m.get('file'):   # decoded even with --no-music: the voice is levelled against it, then it is dropped
     stop = m.get('stopBeat'); st = (stop * BEAT if stop else info['dur']) + .03
-    mus = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(m.get('offset', 0)), '-t', f'{st:.4f}', '-i', os.path.join(a.film, m['file']), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    mus = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(m.get('offset', 0)), '-t', f'{st:.4f}', '-i', os.path.join(a.film, m['file']), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], check=True, stdout=subprocess.PIPE).stdout
     mus = np.frombuffer(mus, np.float32).reshape(-1, 2).copy()
     fi = int(.012 * SR); mus[:fi] *= np.linspace(0, 1, fi)[:, None]
     if stop:   # a hard stop on the logo downbeat
@@ -102,24 +113,41 @@ for c in info['cues']:
 def db(x): return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
 # voice-over (spec.vo: { dir, lines: [[id, start s], ...], over: dB above the ducked music }): music and effects duck under it
 vo = np.zeros((N, 2), np.float32); vact = np.zeros(N, np.float32)
-v = info.get('vo') or {}
+v = {} if a.no_voice else (info.get('vo') or {})
+takes = []
 for lid, st in v.get('lines', []):
-    x = decode(os.path.join(a.film, v.get('dir', 'audio/vo'), lid + '.wav')); s0 = int(round(st * SR)); n = min(len(x), N - s0)
+    x = decode(os.path.join(a.film, v.get('dir', 'audio/vo'), lid + '.wav'))
+    s0 = int(round(st * SR))
+    end = round(info['dur'] * SR)
+    if not 0 <= s0 < end or np.any(np.abs(x[end - s0:]) > 10 ** (-45 / 20)):
+        raise SystemExit(f'Voice outside picture duration: {lid}')
+    n = min(len(x), end - s0)
+    if not np.any(np.abs(x[:n]) > 10 ** (-45 / 20)):
+        raise SystemExit(f'Silent voice take: {lid}')
     vo[s0:s0 + n] += x[:n]; vact[s0:s0 + n] = 1
+    takes.append((lid, s0, s0 + n))
 if v.get('lines'):
-    k = int(.2 * SR); sm = np.clip(np.convolve(vact, np.ones(k) / k, 'same') * 1.6, 0, 1)   # 0.2 s ramps around each line
+    # Centred moving average in linear time, with the same alignment as convolve(..., 'same').
+    k = int(.2 * SR)
+    integral = np.cumsum(np.pad(vact, (k // 2 + 1, (k - 1) // 2)), dtype=np.float64)
+    sm = np.clip((integral[k:] - integral[:-k]) * (1.6 / k), 0, 1)
     music = music * 10 ** (-v.get('duckMusic', 7) * sm / 20)[:, None]; sfx = sfx * 10 ** (-v.get('duckSfx', 3) * sm / 20)[:, None]
     on = vact > 0; act = np.abs(vo).max(1) > 10 ** (-45 / 20)
-    gv = 10 ** ((db((music * duck[:, None])[on]) + v.get('over', 9) - db(vo[on & act])) / 20)
+    bed_level = db((music * duck[:, None])[on])
+    # With an effects-only bed, using the RMS of silence would erase the voice.
+    target = bed_level + v.get('over', 9) if bed_level > -60 else -18
+    gv = 10 ** ((target - db(vo[on & act])) / 20)
     vo *= gv
-    bed = music * duck[:, None] + sfx; marg = []
-    for lid, st in v['lines']:
-        s0 = int(st * SR); s1 = s0 + int(np.argmax(np.cumsum(vact[s0:]) == 0) or (N - s0)) if False else s0 + int(2 * SR)
+    bed = sfx if a.no_music else music * duck[:, None] + sfx
+    marg = []
+    for lid, s0, s1 in takes:
         m = act[s0:s1]; marg.append((round(db(vo[s0:s1][m]) - db(bed[s0:s1][m]), 1), lid))
     print('voice over the bed per line (dB):', ' '.join(f'{l}:{d:+.1f}' for d, l in marg))
-    print(f"voice: {len(v['lines'])} lines, {20 * np.log10(gv):+.1f} dB, {v.get('over', 9)} dB over the ducked music")
+    print(f"voice: {len(takes)} lines, {20 * np.log10(gv):+.1f} dB, target RMS {target:.1f} dBFS")
 if a.no_music: music[:] = 0   # same voice and effect gains as the full mix
 mix = (music * duck[:, None] + sfx + vo) * 10 ** (-6 / 20)
+if not np.any(np.abs(mix[:round(info['dur'] * SR)]) > 1e-6):
+    raise SystemExit('Empty mix. Check the selected stems and cue files.')
 weak = []
 for c in info['cues']:
     if levels.get(c['name'], 0) is None: continue

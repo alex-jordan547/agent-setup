@@ -71,3 +71,27 @@ fenêtre) : pour la fin d'un film, repartir d'un point plus tardif.
   « Lincoln Bio » ; coupé à 0,3 s au volume 0,35, la phrase revient.
 - Modèle de film vertical faceless (voix + vraies pages + sous-titres mot à mot) en HyperFrames :
   `peerbeta-films/build/tiktok01-more-testing-en` (`~/Developer/peerbeta-films` sur le PC).
+
+## Choisir une voix et reprendre une seule réplique
+
+```bash
+VO_VOICE=af_heart "$P" "$S/tools/vo_en.py" "$film/audio/vo"
+# Après modification de la ligne fin dans lines.json
+VO_VOICE=af_heart "$P" "$S/tools/vo_en.py" "$film/audio/vo" --only fin
+"$P" "$S/tools/vo_js.py" "$film" 120
+```
+
+La voix américaine par défaut est `am_michael`. `af_heart` a été retenue pour SpotXI. Conserver le même
+timbre sur la série, sauf consigne différente. Écrire « Spot eleven » pour la marque, « slash Spot X I »
+pour la commande, « S B C » pour le sigle. Garder les graphies visuelles exactes avec `map.json`.
+La prononciation courte de Farut est intégrée. Réécouter les noms sur les fichiers encodés.
+
+- `--only` réutilise les prises existantes, relit les débuts de toutes les lignes et conserve leur ordre.
+  Garder les paramètres de voix et de vitesse, en particulier sur les anciens fichiers sans métadonnées.
+  Regénérer les sous-titres, écouter les raccords et vérifier les chevauchements après un changement de durée.
+- Si une devise en trois groupes sonne avalée, enregistrer les groupes séparément. Égaliser leur niveau,
+  placer les respirations, puis vérifier ensemble les huit dernières secondes avec la musique et le logo.
+  La correction doit se retrouver aussi dans les copies destinées aux réseaux et les archives.
+- Pour une voix ajoutée après montage, repérer la première syllabe audible et le dernier son utile de chaque
+  prise. Aligner le mot d’action sur l’image, anticiper de quelques images si l’impact masque la consonne.
+  Laisser les passages réservés aux bruitages libres. Une indication de jeu ne doit jamais être synthétisée.
