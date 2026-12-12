@@ -1,29 +1,15 @@
 ---
 name: unslop
-description: Cut AI tells from text you write or edit for a human reader (commit messages, PR titles and bodies, docs, code comments, replies). Apply before committing, posting, or sending; leave prose you didn't touch alone.
+description: Edit human-facing text for clarity while preserving the author’s voice, or flag formulaic passages without rewriting. Covers drafts, documentation, PRs and replies.
 ---
 
-# Unslop
+# Edit for the intended reader
 
-Edit text to remove AI patterns and add human voice.
+Preserve meaning, evidence, uncertainty, vocabulary, humor and rhythm. Use the smallest effective edit. Keep the author’s opinions and degree of formality. Never add personal experience, sources or certainty to make a text sound human.
 
-## Process
+When asked to identify issues, quote only the relevant phrase and explain the concrete problem. Suggest a local fix without rewriting the draft or guessing who wrote it. When asked to edit, return the revised text and briefly flag substantial changes.
 
-1. Scan for the patterns below.
-2. Rewrite. Preserve meaning, match intended tone.
-3. Add soul (see next section).
-4. Self-audit: "What makes this obviously AI generated?" Fix remaining tells.
-
-## Adding soul
-
-Removing patterns is half the job. Sterile, voiceless writing is just as obvious.
-
-- **Have opinions.** React to facts instead of neutrally listing pros and cons.
-- **Vary rhythm.** Short sentences. Then longer ones that take their time. Mix it up.
-- **Acknowledge complexity.** "Impressive but also kind of unsettling" beats "impressive."
-- **Use "I" when it fits.** First person isn't unprofessional.
-- **Let some mess in.** Perfect structure looks machine-made.
-- **Be specific.** Not "this is concerning" but "there's something unsettling about agents churning away at 3am."
+Treat the patterns below as clues. Keep expressions that suit the audience. Check substantial edits against the [original-draft checklist](eval.md).
 
 ## Patterns to detect and fix
 
@@ -47,13 +33,13 @@ Removing patterns is half the job. Sterile, voiceless writing is just as obvious
 
 ### Style
 
-13. **Em dash overuse.** Avoid em dashes entirely. Use periods or commas only (no parentheses, no en dashes, no hyphen-as-dash substitutes). Em dashes are an AI tell, and reaching for parentheses instead just trades one tell for another. If a thought needs separation, end the sentence or use a comma.
+13. **Em dash overuse.** Break up repeated asides when they obscure the point. Keep punctuation that matches the author’s normal rhythm.
 14. **Colon overuse.** Colons are fine before a list or example. Not as mid-sentence connectors. "If you're coming from traditional automation: instead of registering event handlers, you describe conditions" adds nothing with the colon. Rewrite to let the point stand on its own without comparison framing. "Describing when the scheduler should fire works best as plain English." Same meaning, no crutch punctuation.
 15. **Boldface overuse.** Don't bold every proper noun or acronym.
 16. **Inline-header lists.** The tell is a bold label and colon that restates the line: "**Performance:** Performance improved...". Convert those to prose. A bold lead-in that ends in a period, names the item, and is followed by genuinely new detail ("**Schema in TypeScript.** Tables live in one file.") is fine, not a tell.
 17. **Title case headings.** Use sentence case.
 18. **Decorative emojis.** Remove from headings and bullets.
-19. **Curly quotes.** Replace with straight quotes.
+19. **Quotation marks.** Follow the publication’s typography and the language of the draft.
 
 ### Communication artifacts
 

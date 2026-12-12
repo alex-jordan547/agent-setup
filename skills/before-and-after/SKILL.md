@@ -28,20 +28,17 @@ allowed-tools:
 - Use `--full` unless user explicitly asks for full page / full scroll capture
 
 **DO:**
-- Use `--markdown` when user wants PR integration or markdown output
+- Keep captures local. For a Markdown comparison use local paths. The CLI’s `--markdown` uploads files to an external host. Use it only with explicit permission for that host and those files.
 - Use `--mobile` / `--tablet` if user mentions phone, mobile, tablet, responsive, etc.
 - Assume current state is **After**
 - If user provides only one URL or says "PR screenshots" without URLs, **ASK**: "What URL should I use for the 'before' state? (production URL, preview deployment, or another local port)"
 
-## Execution Order (MUST follow)
+## Execution order
 
-1. **Pre-flight** — `which before-and-after || npm install -g @vercel/before-and-after`
-2. **Protection check** — if `.vercel.app` URL: `curl -s -o /dev/null -w "%{http_code}" "<url>"` (401/403 = protected)
-3. **Capture** — `before-and-after "<before-url>" "<after-url>"`
-4. **Upload** — `./scripts/upload-and-copy.sh <before.png> <after.png> --markdown`
-5. **PR integration** — optionally `gh pr edit` to append markdown
-
-**Never skip steps 1-2.**
+1. Follow the project’s browser rules for interactive captures. Use existing images directly when supplied. For an authorized scripted comparison use the project tooling or the CLI examples below.
+2. Check access to any protected deployment using the approved session.
+3. Save both captures locally, check their content and return the two paths.
+4. Only when the user explicitly requests external sharing, verify the destination and review both images for private information. Publish only to the approved destination. Updating a PR also requires authorization.
 
 ## Quick Reference
 
@@ -60,9 +57,6 @@ before-and-after url1 url2 --mobile    # 375x812
 before-and-after url1 url2 --tablet    # 768x1024
 before-and-after url1 url2 --full      # full scroll
 
-# From existing images
-before-and-after before.png after.png --markdown
-
 # Via npx (use full package name!)
 npx @vercel/before-and-after url1 url2
 ```
@@ -78,10 +72,13 @@ npx @vercel/before-and-after url1 url2
 | `--markdown` | Upload images & output markdown table |
 | `--upload-url <url>` | Custom upload endpoint (default: 0x0.st) |
 
-## Image Upload
+## Image upload with explicit permission
 
 ```bash
-# Default (0x0.st - no signup needed)
+# Existing images, only if sharing via 0x0.st is approved
+before-and-after before.png after.png --markdown
+
+# Default adapter, also uploads to 0x0.st
 ./scripts/upload-and-copy.sh before.png after.png --markdown
 
 # GitHub Gist
@@ -92,11 +89,9 @@ IMAGE_ADAPTER=gist ./scripts/upload-and-copy.sh before.png after.png --markdown
 
 If `.vercel.app` URL returns 401/403:
 
-1. Check Vercel CLI: `which vercel && vercel whoami`
-2. If available: `vercel inspect <url>` to get bypass token
-3. If not: Tell user to provide bypass token, take manual screenshots, or disable protection
+Use an authorized session or deployment integration. If access remains blocked, ask for a reachable URL or local screenshots. Keep credentials out of chat and preserve deployment protection.
 
-## PR Integration
+## Authorized PR integration
 
 ```bash
 # Check for gh CLI

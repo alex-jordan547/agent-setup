@@ -1321,8 +1321,25 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def select_recording_tools() -> None:
+    """Prefer a full Homebrew build only when macOS lacks the ASS filter."""
+    if sys.platform != "darwin" or ffmpeg_capability("-filters", " ass ")["available"]:
+        return
+    original = os.environ.get("PATH", os.defpath)
+    for prefix in ("/opt/homebrew", "/usr/local"):
+        folder = Path(prefix) / "opt/ffmpeg-full/bin"
+        if not all(os.access(folder / tool, os.X_OK) for tool in ("ffmpeg", "ffprobe")):
+            continue
+        os.environ["PATH"] = str(folder) + os.pathsep + original
+        if dependency_status()["ready"]:
+            return
+        os.environ["PATH"] = original
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command in ("doctor", "start", "stop", "supervise"):
+        select_recording_tools()
     try:
         if args.command == "doctor":
             return command_doctor(args.as_json)

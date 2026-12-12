@@ -93,3 +93,16 @@ export default {
   douce (1,2 % de poussée, 0,3° de roulis) : les marges de l'app font 4 % de la largeur, au-delà de 1,06 de zoom le texte
   est coupé (`zv: 1`, `push: .005`). Un plan bureau restant se recadre sur la colonne utile (`fx`, `pan: 0`). Sous-titres
   sur l'écran de l'app : halo sombre (`.vertical .capw { text-shadow }` dans index.html).
+- Film d'app refait en code (lancement SpotXI du 23/11, `SPOTXI/.data/films-2026-11/build/film5-lancement-916/spec.js`) :
+  pas de Footage, l'enveloppe ne fait que surcharger `cam()` par une sous-classe (`wide(S, K, dx)`) : cartes Chapter
+  réduites à 0,9 et décalées de 40 px (le titre touchait le bord droit), logo et badges des stores × 1,6. Dans `ui.js`, le
+  haut du téléphone zoomé est borné sous les mots claqués (y ≥ -190) et la messagerie est centrée, jamais plus large que
+  le cadre. `variante.sh` ne lie pas `ui.js`, `ui.css` ni `tools` : les lier à la main. Espagnol : `-es-916` à la main
+  (mêmes liens que `-fr-916`).
+  Mouvement en 9:16 (premier rendu : 63 % d'images fixes, le haut et le bas restaient noirs) : rangées de fond sur toute
+  la hauteur (9 rangées, 820 px/s, `bgRows` de ui.js), zoom du téléphone plafonné à 1,25 (il part de 1,95 et couvrait le
+  cadre), flottement plein (±95 px, vertical × 2,2), cartes Chapter complétées de 8 rangées au-dessus et en dessous
+  (`TallChapter` de l'enveloppe), héros posé sur les mêmes rangées. Résultat : 4 à 6 % d'images fixes, aucun arrêt.
+  Tester par extraits de 25 s (`render.py --from --to`, `holds.py <extrait> .5 <bpm>`) avant chaque rendu complet.
+- Hero : le kicker glissait de 90 px/s sans borne et sortait par la gauche sur un plan de plus de 3 s ; glissement à 90 px/s depuis 250 px à droite, borné
+  à 520 px, largeur 1200 (moteur corrigé le 23/11 ; un glissement plus lent fait échouer holds.py au début du héros).

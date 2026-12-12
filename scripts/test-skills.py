@@ -48,6 +48,12 @@ with tempfile.TemporaryDirectory(prefix="agent-setup-skills-") as temporary:
         "$HOME", "$TEST_AGENT_HOME"
     ).replace("/mnt/c/Users", str(root / "windows"))
     (fixture / "scripts/sync.sh").write_text(script)
+    # Also exercise a private guide on a clean checkout without private data.
+    private = fixture / "skills/peerbeta-vmos"
+    if not private.exists():
+        private.mkdir()
+        (private / "SKILL.md").write_text("private fixture")
+    expected = names | {private.name}
     shared = home / ".agents/skills"
     claude = home / ".claude/skills"
     shared.mkdir(parents=True)
@@ -72,16 +78,32 @@ with tempfile.TemporaryDirectory(prefix="agent-setup-skills-") as temporary:
     assert result.returncode == 0, result.stdout + result.stderr
     for dest in (shared, claude):
         manifest = set((dest / ".agent-setup-managed").read_text().splitlines())
-        assert manifest == names, (dest, manifest)
+        assert manifest == expected, (dest, manifest)
         assert not (dest / stale).exists() and not (dest / stale).is_symlink()
         assert (dest / "external/SKILL.md").read_text() == "external skill"
-        assert {p.name for p in dest.iterdir() if p.is_dir()} == names | {"external"}
-    for name in names:
+        assert {p.name for p in dest.iterdir() if p.is_dir()} == expected | {"external"}
+    for name in expected:
         assert (claude / name).is_symlink()
         assert (claude / name).resolve() == (shared / name).resolve()
     for path in source.rglob("*"):
         if path.is_file() and path.name != ".DS_Store":
             assert (shared / path.relative_to(source)).read_bytes() == path.read_bytes()
+    if os.uname().sysname == "Darwin":
+        live = shared / private.name
+        assert live.is_symlink() and live.samefile(private)
+        (live / "note").write_text("updated by another agent")
+        assert (private / "note").read_text() == "updated by another agent"
+        command = ["/bin/bash", str(fixture / "scripts/sync.sh")]
+        env = {**os.environ, "TEST_AGENT_HOME": str(home)}
+        subprocess.run(command, env=env, check=True, capture_output=True)
+        assert live.samefile(private) and (live / "note").exists()
+        live.unlink()
+        live.mkdir()
+        (live / "note").write_text("independent revision")
+        result = subprocess.run(command, env=env, capture_output=True, text=True)
+        assert result.returncode and "Reconcile the existing private guide" in result.stderr
+        assert (live / "note").read_text() == "independent revision"
+        assert (private / "note").read_text() == "updated by another agent"
     check_links(shared)
     assert (archived / "SKILL.md").read_text() == "do not sync"
 

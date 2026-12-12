@@ -618,7 +618,7 @@ export class Hero extends Scene {
     r.classList.add('persp');
     if (o.bg) { this.bgim = frameImg(r); el('div', r, 'abs full pshade', { background: rgba(C.bg, o.bg.tint ?? .62) }); }
     this.by = letters(r, o.kicker || '', { size: 120, wdth: 125, cls: 'abs' });
-    this.byFit = fitTo(this.by.e.offsetWidth, 1500);
+    this.byFit = fitTo(this.by.e.offsetWidth, 1200);
     this.w = el('div', r, 'abs p3d', { left: '960px', top: '590px' });
     this.ghost = [3, 2, 1].map(i => type(this.w, o.title, { size: 250, wdth: 108, stroke: 2, color: rgba(C.accent, .16 * (4 - i)), cls: 'abs' }));
     this.title = extrude(this.w, o.title, { size: 250, wdth: 108, layers: 44, depth: 96, face: C.paper });
@@ -652,7 +652,7 @@ export class Hero extends Scene {
     const d = t - this.t0, ent = tw(t, this.t0, this.t0 + .35, E.outExpo);
     if (this.bgim) { const bg = this.o.bg; showFrame(this.bgim, bg.name, (bg.from || 0) + d * (bg.rate ?? 1)); set(this.bgim, 'objectPosition', `${((bg.fx ?? .5) * 100).toFixed(1)}% 50%`); set(this.bgim, 'transformOrigin', OY > 0 ? '50% 50%' : (bg.origin || '50% 50%')); const u = tw(t, this.t0, this.t1, E.lin), z = (bg.z ?? 1.06) + (bg.push ?? .08) * u, m = OY > 0 ? 0 : (z - 1) * W / 2; if (OY > 0 && bg.pan) set(this.bgim, 'objectPosition', `${(clamp((bg.fx ?? .5) + .5 * (u - .5)) * 100).toFixed(2)}% 50%`); set(this.bgim, 'transform', `translateX(${clamp((bg.pan || 0) * (u - .5), -m, m).toFixed(1)}px) scale(${z.toFixed(4)})`); }
     tumble(this.by.spans, t, this.t0, { stagger: .025, dur: .3, rot: 60, dy: -120, seed: 25 });
-    set(this.by.e, 'transform', at(960 + 700 * (1 - ent) - d * 90, 270, `scale(${this.byFit})`));
+    set(this.by.e, 'transform', at(960 + 700 * (1 - ent) + 250 - Math.min(90 * d, 520), 270, `scale(${this.byFit})`));
     const u = tw(t, this.tL, this.tL + .45, E.outExpo), orb = E.inOutCubic(tw(t, this.tL, this.t1, E.lin)), flip = 360 * E.inOutCubic(tw(t, this.k(4), this.k(4) + .3, E.lin));
     vis(this.w, t >= this.tL - .01);
     const z = lerp(-2400, 0, u) + 60 * orb;

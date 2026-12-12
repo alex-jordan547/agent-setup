@@ -35,4 +35,4 @@ Modèle complet : `~/farut/films/livraison-2026-11-02/1 Joueurs de DCE/Textes de
 ## Réponse à l'utilisateur
 
 Lister les fichiers livrés (chemin iCloud), la durée, ce qui a changé depuis sa dernière remarque, et donner les textes
-dans la réponse. Ne jamais publier ni envoyer à sa place.
+dans la réponse. Proposer les créneaux libres de la marque si une programmation est souhaitée. Demander son accord avant tout envoi ou programmation dans Postiz. Consulter les paramètres locaux dans `prive.md` quand ce fichier existe. Vérifier la file et le lien de chaque publication autorisée.

@@ -66,7 +66,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## Operating Principles
 
-- When explaining something to the user, use the Visualize skill
+- For a visual explanation, use Visualize when available. For a beginner, illustrate one concrete example with short labels. For code, prefer a small call tree, component tree, sequence diagram or pseudocode diff. Show only the boundaries and state changes needed to answer the question.
 - Be concise, direct, and candid. Challenge weak assumptions and distinguish verified facts from uncertainty
 - Ground research in authoritative, current sources and link important evidence
 - Preserve the original goal and constraints; finish authorized work end to end and verify the actual result before claiming completion
@@ -79,7 +79,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## Browser
 
-- Default: drive the user's Dia browser over CDP with the `chrome-cdp` skill. This rule is standing approval for that skill. Always set `CDP_PORT_FILE="$HOME/Library/Application Support/Dia/User Data/DevToolsActivePort"`.
-- Dia is launched through `~/Applications/Dia (CDP).app`, which starts it with `--remote-debugging-port=9222` (no approval popup) and refreshes that port file.
-- Check first with `curl -s http://127.0.0.1:9222/json/version`. If Dia is not reachable, tell the user (relaunching via `Dia (CDP)` fixes it) and fall back to Aside: read the `aside-browser` skill and run `aside guide` before use.
-- Do not use the integrated T3 browser or another browser unless the user explicitly asks.
+- On macOS, use the user's Dia session. Check `curl -s http://127.0.0.1:9222/json/version` first. Connect once with `agent-browser connect 9222`, open a fresh tab with `agent-browser tab new <url>`, use `snapshot -i` and its refs, and close only the tabs you opened. Leave the user's current tab alone.
+- If agent-browser fails on a reachable Dia, use the chrome-cdp skill with `CDP_PORT_FILE="$HOME/Library/Application Support/Dia/User Data/DevToolsActivePort"`. Reuse the connection. Project Playwright scripts keep their normal runner.
+- If Dia is unreachable, tell the user that `open -a "Dia (CDP)"` offers a relaunch. Fall back to the existing Aside session after reading aside-browser and `aside guide`. Use `aside repl` directly. If neither is available, report the blocker.
+- Use another browser, including the T3 browser, only on explicit request.

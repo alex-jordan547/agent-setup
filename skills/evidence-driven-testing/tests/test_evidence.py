@@ -14,7 +14,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "evidence-driven-testing" / "scripts" / "evidence.py"
+SCRIPT = ROOT / "scripts" / "evidence.py"
 SPEC = importlib.util.spec_from_file_location("evidence_cli", SCRIPT)
 assert SPEC and SPEC.loader
 EVIDENCE = importlib.util.module_from_spec(SPEC)
@@ -33,6 +33,19 @@ def run_cli(*args: str, env: dict[str, str] | None = None) -> subprocess.Complet
 
 
 SUPERVISED_ENV = {"EVIDENCE_PLATFORM": "darwin"}  # run the non-Linux (supervisor) code path on this host
+
+
+@pytest.mark.parametrize("has_ass,full_ready", [(True, True), (False, True), (False, False)])
+def test_macos_ffmpeg_fallback(monkeypatch, has_ass, full_ready):
+    original = os.environ["PATH"]
+    monkeypatch.setattr(EVIDENCE.sys, "platform", "darwin")
+    monkeypatch.setenv("PATH", original)
+    monkeypatch.setattr(EVIDENCE, "ffmpeg_capability", lambda *args: {"available": has_ass})
+    monkeypatch.setattr(EVIDENCE.os, "access", lambda *args: True)
+    monkeypatch.setattr(EVIDENCE, "dependency_status", lambda: {"ready": full_ready})
+    EVIDENCE.select_recording_tools()
+    expected = original if has_ass or not full_ready else "/opt/homebrew/opt/ffmpeg-full/bin" + os.pathsep + original
+    assert os.environ["PATH"] == expected
 
 
 def test_doctor_reports_required_executables_as_json():

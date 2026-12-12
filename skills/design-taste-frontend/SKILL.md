@@ -5,6 +5,8 @@ description: tasteskill v2, the anti-slop frontend skill. Art direction for webs
 
 # tasteskill v2
 
+For a specifically minimalist or industrial brief, consult [style options](references/style-options.md) before choosing a direction.
+
 A page built by a model usually looks like the average of every page the model has seen: a centred
 headline over three lines, a little label above it, a row of icon cards, a soft gradient, a few thin
 rules and a monospace caption. Nothing in it is wrong and nothing in it was decided.

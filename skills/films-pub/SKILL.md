@@ -1,6 +1,6 @@
 ---
 name: films-pub
-description: Fabrique les films publicitaires et vidéos de présentation de Vodmora et Farut en motion design (typo cinétique sur le temps de la musique, vraies images du jeu ou de l'app, voix off anglaise et française, sous-titres mot à mot), du sujet jusqu'aux fichiers 16:9 et 9:16 livrés dans iCloud avec leurs textes de publication et les copies pour les pubs Meta. À utiliser dès qu'il faut une vidéo promo, un film par public (créateurs, coachs, joueurs de DCE…), un film explicatif (« ça sert à quoi ? »), une pub vidéo, une version française ou verticale d'un film existant, ou une retouche d'un des films déjà faits. Mots-clés : film, vidéo, motion, typo cinétique, pub, Reels, TikTok, Shorts, voix off, Vodmora, Farut.
+description: "Créer ou adapter les films promotionnels de Vodmora, Farut, SpotXI et Peerbeta. Utiliser les profils de marque, le moteur vidéo, les voix, les contrôles de rendu et les livraisons horizontales et verticales."
 ---
 
 # Films pub Vodmora et Farut

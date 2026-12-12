@@ -20,28 +20,27 @@ Créé après avoir perdu des skills lors d'un remplacement de distro WSL (2026-
 
 ## Catalogue
 
-Le catalogue contient **38 skills**. Treize sont conservées telles quelles :
-`before-and-after`, `chrome-cdp`, `code-structure`, `codebase-design`, `eli5`,
-`evidence-driven-testing`, `grilling`, `handoff`, `install-anti-slop`,
-`new-feature`, `omniroute-contribution`, `prototype`, `unslop`.
+Le catalogue partagé contient **27 skills versionnés**. Le dossier privé facultatif
+`skills/peerbeta-vmos/` reste hors Git. Sur le Mac, les emplacements de
+Claude et des autres agents pointent vers cet unique dossier pour éviter
+d’écraser des corrections lors de la synchronisation. Le sauvegarder séparément.
+Si une copie indépendante existe déjà, comparer et rapprocher les fichiers
+avant de la remplacer par le lien.
+Pour conserver une amélioration, modifier la source avant de synchroniser.
 
-Dix ont été raccourcies : `animate`, `animate-expo`, `code-review`,
-`codex-orchestrator`, `diagnosing-bugs`, `no-ai-slop`, `tdd`, `to-spec`,
-`to-tickets`, `triage`.
+Le tri du 12 décembre a déplacé onze dossiers dans `archive/2026-12-12/`.
+Les anciennes versions du guide de design, `gpt-taste`, `high-end-visual-design`
+et `full-output-enforcement` restent disponibles dans cette archive.
+Les contenus utiles des six autres guides se retrouvent dans les options de style
+de `design-taste-frontend`, le parcours de maquette de `imagegen-frontend-web`,
+le guide de réécriture `unslop`, les consignes visuelles globales et la grille
+de refonte locale d’Impeccable.
 
-Les quatorze du paquet `Leonxlnx/taste-skill` sont importées telles quelles
-(`npx skills add Leonxlnx/taste-skill`) : `brandkit`, `design-taste-frontend`,
-`design-taste-frontend-v1`, `design-taste-frontend-v2-experimental`,
-`full-output-enforcement`, `gpt-taste`, `high-end-visual-design`,
-`image-to-code`, `imagegen-frontend-mobile`, `imagegen-frontend-web`,
-`industrial-brutalist-ui`, `minimalist-ui`, `redesign-existing-projects`,
-`stitch-design-taste`.
+Le moteur de `films-pub` gère les formats horizontaux et verticaux ainsi que
+les outils de montage pour Mac et PC. Les musiques et les paramètres privés
+restent hors Git. Voir `skills/films-pub/assets/README.md` pour les ressources.
 
-Une est faite maison : `films-pub`, les films pub de Vodmora et Farut (moteur de
-typo cinétique, voix, images, livraison). Ses sons viennent d'earshot (MIT) ; ses
-musiques Pixabay restent hors git, `skills/films-pub/assets/README.md` dit où les reprendre.
-
-Les 29 autres entrées et leurs ressources originales sont conservées dans
+Les entrées retirées en septembre et leurs ressources originales sont conservées dans
 `archive/2026-09-10/`. Elles ne sont plus synchronisées. Les recettes de motion
 restent dans `animate` et `animate-expo` ; le vocabulaire, les détails de gestes
 et les critères de revue sont accessibles à la demande depuis leurs fichiers

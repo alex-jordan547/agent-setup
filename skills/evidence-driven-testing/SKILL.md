@@ -1,21 +1,20 @@
 ---
 name: evidence-driven-testing
 description: >
-  Records visual proof while testing UI behavior — the agent tests the app
-  hands-on via computer use while a screen recording with structured
-  test/assertion annotations captures the session — then posts the video and a
-  results summary to the PR and tracker issue. Use whenever a change needs
-  verifiable evidence that it works, instead of prose claims — including
-  headless environments (scripted screenshots and probes) and non-UI changes
-  (measured numbers, output pairs).
-compatibility: Screen-recording path requires a GUI environment the agent can drive — built-in computer use, or the cua-driver CLI (trycua/cua) when the harness has no computer-use tools — plus an authenticated browser session for the app under test. The bundled recorder (scripts/evidence.py) runs on Linux (X11 via x11grab, Wayland via wf-recorder), macOS (avfoundation, needs Screen Recording permission) and Windows (gdigrab) and needs Python 3 plus ffmpeg + ffprobe built with libx264 and the ass filter. The headless path requires only a running app and a scriptable browser (e.g. Playwright via npx). Posting evidence requires gh (GitHub CLI) or equivalent.
+  Collect local evidence during UI tests with annotated recordings or scripted
+  screenshots. Use for reproducible proof of behavior, measured results and
+  output comparisons. Share externally only with explicit user authorization.
 metadata:
   version: "1.2"
 ---
 
 # Evidence-Driven Testing
 
-Record annotated proof of behavior, then attach it to the PR and tracker issue.
+On macOS the recorder falls back to Homebrew ffmpeg-full when the default FFmpeg lacks ASS. Only the recorder process and its children use that PATH. Keep evidence local unless the user authorized sharing it and the destination is appropriate.
+
+Follow the project’s browser rules when selecting a capture method.
+
+Screen-recording path requires a GUI environment the agent can drive — built-in computer use, or the cua-driver CLI (trycua/cua) when the harness has no computer-use tools — plus an authenticated browser session for the app under test. The bundled recorder (scripts/evidence.py) runs on Linux (X11 via x11grab, Wayland via wf-recorder), macOS (avfoundation, needs Screen Recording permission) and Windows (gdigrab) and needs Python 3 plus ffmpeg + ffprobe built with libx264 and the ass filter. The headless path requires only a running app and a scriptable browser (e.g. Playwright via npx). Posting evidence requires gh (GitHub CLI) or equivalent.
 
 The recording is the capture of you testing the app via computer use: start the
 recorder, then drive the app yourself — click, type, navigate — through each
@@ -33,7 +32,7 @@ session folder.
 ## Inputs
 
 - **Test targets** (required): The behaviors/flows to verify, phrased as testable statements.
-- **PR / issue** (optional): Where to post the evidence. If omitted, deliver to the requester only.
+- **PR / issue** (optional): A reference for the test. A link alone does not authorize publication.
 
 ## The recorder
 
@@ -170,18 +169,14 @@ Python 3 and FFmpeg.
   -frames:v 1 frame.png`) and check the state and the label are visible.
 - Fill in the Caveats section of `report.md`; never leave the placeholder.
 
-### 5. Post the evidence
+### 5. Deliver the evidence
 
-- `report.md` is the report: what was tested, environment + exact commit,
-  pass/fail per test, caveats. Extend it rather than rewriting from scratch.
-- Post the video + summary as a PR comment (embed in the PR description if
-  it's your PR). `gh pr comment` cannot attach a local video — upload
-  `evidence.mp4` through the PR's comment box in an authenticated browser, or
-  upload it to a host and link it (for example the `before-and-after` upload
-  adapters). Reopen the comment and confirm the video plays before claiming it
-  is posted.
-- Attach the same video to the tracker issue (Linear/Jira) with a one-line result.
-- Send the report + recording to the requester.
+- Return local links to `report.md` and the recording. Include the environment,
+  commit, per-test results and caveats in the report.
+- Publish only when the user explicitly requests it, and only to the requested
+  destination. Review the capture for private data first. Use an approved
+  attachment mechanism and verify playback there. If attachments are unavailable,
+  keep the file local and report the limitation. Do not select another host.
 
 ## Guardrails
 
@@ -231,8 +226,7 @@ unchanged; only the input mechanism differs.
 When the agent has no desktop to record, keep the same assertion discipline;
 swap the recorder for scripted capture:
 
-- Save everything to `.artifacts/<task-name>/` (gitignore it — evidence gets
-  uploaded, never committed). Keep the capture script beside the captures so
+- Save everything to a gitignored local `.artifacts/<task-name>/` folder. Keep the capture script beside the captures so
   the run is repeatable.
 - **Screenshots**: the `before-and-after` CLI (`@vercel/before-and-after`)
   captures URLs or elements and its pairs feed PR embeds directly. In
@@ -289,5 +283,5 @@ swap the recorder for scripted capture:
   `ps -p <pid> -o args=` to confirm it's yours.
 - Evidence complements the repo's checks (typecheck/build/tests); it never
   replaces them.
-- Hand before/after media pairs to a before/after tool for the PR embed
-  (e.g. `before-and-after before.png after.png --markdown`).
+- Return image pairs as local files. The `before-and-after --markdown` option
+  uploads both files and needs explicit authorization for the host.

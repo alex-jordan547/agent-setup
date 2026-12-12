@@ -5,3 +5,6 @@
 # gardées en local ; les sons (earshot, MIT) sont versionnés
 skills/films-pub/assets/music/*.mp3
 skills/films-pub/references/prive.md
+
+# Procédure VMOS privée de cette machine, synchronisée uniquement si présente.
+/skills/peerbeta-vmos/

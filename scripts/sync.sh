@@ -111,6 +111,20 @@ sync_skills() {
 
   for name in "${names[@]}"; do
     [ -d "$SKILLS_DIR/$name" ] || { echo "  !! missing in repo: $name" >&2; continue; }
+    # Avoid rsync --delete on a directory that is already the source.
+    if [ "$SKILLS_DIR/$name" -ef "$dest/$name" ]; then
+      continue
+    fi
+    # The private Mac guide can be edited directly by agents. Keep a single
+    # working directory and never replace a separate copy or an unrelated link.
+    if [ "$name" = peerbeta-vmos ] && [ "$(uname -s)" = Darwin ]; then
+      if [ -e "$dest/$name" ] || [ -L "$dest/$name" ]; then
+        echo "Reconcile the existing private guide first: $dest/$name" >&2
+        return 1
+      fi
+      run ln -s "$SKILLS_DIR/$name" "$dest/$name"
+      continue
+    fi
     run rsync -a --delete --copy-links --exclude .DS_Store \
       "$SKILLS_DIR/$name/" "$dest/$name/"
   done
