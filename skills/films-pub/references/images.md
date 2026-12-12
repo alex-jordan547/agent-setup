@@ -15,7 +15,34 @@
 5. Identifier l'action par ses repères (point de penalty, mur, drapeau de corner, étoile du joueur) ; ne pas affirmer
    un buteur ou un type d'action sans preuve.
 
+## Captures dans Dia sur le MacBook Pro
+
+Réutiliser les prises réelles disponibles si elles montrent déjà la bonne version, la bonne langue et les plans demandés.
+Pour toute nouvelle prise nécessitant la session connectée dans Dia, appliquer ce déroulé.
+
+1. **Identifier la machine.** Sur le MacBook Pro de l'utilisateur, capturer localement. Depuis toute autre machine,
+   y compris un autre Mac, repérer le MacBook Pro avec `t3_environment_links` et son projet avec `t3_project_list`
+   sur cet environnement. Consulter `orchestrator_capabilities` avant la première délégation du fil. Lancer
+   `delegate_task` en mode asynchrone avec les `target.environmentId` et `target.projectId` du MacBook Pro.
+   Ne pas transférer le fil principal avec `t3_thread_handoff`.
+2. **Donner une mission de capture autonome.** Préciser le produit, les plans dans l'ordre, la langue, le format,
+   les détails à rendre lisibles, les gestes permis, le point d'arrêt et les chemins de retour. Demander au Mac
+   de lire les consignes de confidentialité de `references/prive.md`, de masquer les identifiants avant la prise
+   et de rapporter les libellés, chiffres visibles et plans manquants. Ne transmettre aucun secret de session.
+3. **Récupérer les originaux.** Demander les PNG ou vidéos à résolution native dans le sous-dossier
+   `Sources/Dia-captures` du film sur iCloud et une copie directe dans le dossier des rushes de la machine de départ
+   si un accès SSH est déjà configuré. Préparer le montage et le son en parallèle. À réception, comparer les empreintes
+   SHA-256 et inspecter les images avant de caler les zooms, les chiffres et les textes sur les prises.
+4. **En cas de blocage**, signaler précisément la prise manquante et la cause (Mac indisponible, session déconnectée,
+   action risquée). Continuer les parties indépendantes. Ne pas présenter un plan simulé comme une capture réelle.
+
 ## Tournage d'une app web dans Dia (Farut sur la Web App EA FC 27)
+
+Pour Farut, inclure ces consignes dans la mission du Mac. Utiliser l'onglet FUT déjà connecté dans Dia, sans le
+recharger ni modifier les réglages. Vérifier l'effet réel d'un clic avant de le filmer. Si la confirmation est
+désactivée, un clic sur un prix peut acheter immédiatement. Pour une prise sans achat, s'arrêter avant ce clic.
+Si possible, afficher le vrai dialogue dans la Web App avec les données de l'offre et l'action d'achat neutralisée,
+puis fermer avec Annuler. Signaler cet aperçu au montage et préciser dans le film si le parcours dépend d'un réglage.
 
 ```zsh
 T=31ED6EC7 OUT=~/farut/films/rushes-$(date +%F) source tools/rec-lib.sh   # T = préfixe de l'onglet (cdp.mjs list)

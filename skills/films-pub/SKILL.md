@@ -15,6 +15,13 @@ modifier là puis `scripts/sync.sh`).
 `references/prive.md` s'il existe (hors git : interdits à l'écran, VOD utilisables, emplacement des clips), puis la
 référence de l'étape en cours. Le moteur de base est décrit en anglais dans `references/base-*.md`.
 
+**Captures de la vraie app.** Pour toute démonstration de Farut dans la Web App FUT et toute autre prise nécessitant
+une session connectée dans Dia, suivre [le protocole de capture](references/images.md#captures-dans-dia-sur-le-macbook-pro).
+Hors du MacBook Pro, déléguer automatiquement **uniquement les captures** au MacBook Pro via T3.
+Garder le fil principal, la voix, la musique, le montage, le rendu et la livraison sur la machine de départ.
+Sur le MacBook Pro, filmer directement dans Dia.
+Ne jamais remplacer une prise manquante par une interface reconstituée ou des données de test.
+
 ## Mise en route (une fois par machine, sans danger à relancer)
 
 ```bash
@@ -32,7 +39,7 @@ Plus rien dans `/tmp` : les anciens environnements `/tmp/films-cv` et `/tmp/moti
 | --- | --- | --- | --- |
 | 0 | Sujet : public, problème, solution, preuve, format (par public ~45 s ou explicatif ~2 min 30) | | methode.md |
 | 1 | Script de la voix off, répliques numérotées → **accord** | | methode.md, voix.md |
-| 2 | Images : bobine numérotée des buts → **il choisit** ; ou prises de l'app dans Dia (gestes irréversibles avec accord) | `goal_reel.py`, `sheet.py`, `rec-lib.sh` | images.md |
+| 2 | Bobine numérotée des buts → **il choisit** ou prises de l'app dans Dia sur le MacBook Pro (gestes irréversibles avec accord) | `goal_reel.py`, `sheet.py`, `rec-lib.sh` | images.md |
 | 3 | Dossier du film | `tools/nouveau_film.sh <dossier> <vodmora\|farut> [adrenaline\|sport\|phonk]` | musique-et-son.md |
 | 4 | Séquences d'images | `footage_vod.py` (buts) ou `footage_rush.py` (prises, entrée de menu masquée) | images.md |
 | 5 | Voix et sous-titres | `vo_en.py` (Kokoro) / `vo_fr.py` (Gemini Charon + Orus), puis `vo_js.py <film> <bpm>` | voix.md |
