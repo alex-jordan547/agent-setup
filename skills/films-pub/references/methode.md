@@ -17,6 +17,9 @@
 
 ## Validation et autonomie
 
+- Pour une nouvelle ouverture, partir du plan qui prouve la promesse. [Comparer les accroches](accroches.md)
+  dans la langue du film, puis écrire la suite autour de la meilleure. En mode accompagné, recommander une
+  piste avec son premier plan et sa résolution. En autonomie, trancher dans le projet et poursuivre le montage.
 - En conception accompagnée, proposer l’angle, les répliques numérotées puis le choix des prises. Faire écouter
   la maquette quand le timbre ou une prononciation reste à choisir. Montrer les plans clés ou un premier montage
   avant de multiplier un traitement encore incertain.
@@ -41,9 +44,10 @@
 
 ## Récit et formats longs
 
-Un public et une idée principale. Rendre l’intérêt visible dès le premier plan. La voix explique le geste,
-la typographie souligne ce qu’on entend, les sous-titres suivent les mots. Laisser une respiration pour lire
-un prix, un libellé ou une différence. Afficher l’appel final dans la langue du film.
+Un public et une idée principale. Rendre l’intérêt visible dès le premier plan. Donner à la voix le point
+de vue du public, à l’image le geste et sa conséquence. Garder les sous-titres fidèles. Faire agir le titre
+sur ce qui change. Laisser une respiration pour lire un prix, un libellé ou une différence. Revenir au pari
+initial avant l’appel final dans la langue du film.
 
 - Film par public, 40 à 60 s. Accroche, problème en quelques répliques, geste sur l’accent musical, preuve et URL.
   Les exemples `par-cible-vodmora` et `par-cible-farut` utilisent Breakdown et Footage.

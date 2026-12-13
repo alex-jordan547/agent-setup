@@ -51,9 +51,10 @@ ou [HyperFrames](hyperframes.md). Garder les gestes, la profondeur et l’éclai
 2. Choisir la durée d’après la démonstration. Un quiz peut tenir en 14 s et un test ciblé en 14 à 18 s.
    Une navigation expliquée mérite souvent 25 à 30 s. Pour Farut, montrer le chemin, laisser lire le réglage
    et montrer son effet. Mesurer les prises avant de verrouiller la grille. Ne pas étirer un logo pour durer.
-3. Développer une scène commune et un pilote sur l’épisode le plus contraignant. Varier ensuite les accroches
-   (dilemme, résultat, geste, erreur à éviter), les sources et les conclusions. Éviter huit fois le même film
-   avec un autre titre. Préparer textes et ressources des autres épisodes pendant le pilote.
+3. Avant les voix, aligner dans le manifeste [les ouvertures retenues](accroches.md) dans l’ordre prévu.
+   Comparer première réplique, premier geste, question et réponse. Si deux épisodes restent interchangeables
+   en changeant le nom du produit, reprendre le moins précis. Tester le pilote le plus contraignant et préparer
+   en parallèle les ressources des autres épisodes.
 4. Mettre les ressources communes en lecture seule pendant les rendus. Un dossier de travail, une chronologie
    et des pistes par épisode. Paralléliser préparation, synthèse et contrôles indépendants. Mesurer un premier
    rendu, puis limiter les rendus concurrents à la mémoire GPU/CPU et à l’espace disponibles. Si une délégation
