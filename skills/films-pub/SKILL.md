@@ -15,10 +15,15 @@ Lire les règles de marque dans `references/prive.md` si présent (local, hors G
 [la méthode](references/methode.md). Quand l’ouverture reste à écrire, [comparer trois accroches](references/accroches.md)
 par film avant de fixer le script, la voix et le montage. Respecter les ouvertures déjà validées.
 
+Pour les tutos courts Farut, partir d’une frustration précise du joueur. Afficher le mot qu’il reconnaît
+en grand dès la première image. Si le but est de gagner des abonnés, donner une raison concrète de revenir
+après avoir montré la solution. [Exemple et contrôle sur téléphone](references/accroches.md#tutos-courts-farut).
+
 | Demande | Point de départ |
 | --- | --- |
 | « Qu’est-ce qu’on a sorti et jamais montré ? » | [Repérage et preuves](references/methode.md#repérage) |
 | Décortiquer une vidéo, trouver une accroche ou renforcer un début | [Écriture, mise en scène et psychologie de l’attention](references/accroches.md) |
+| Comparer deux versions ou suivre les vues et les abonnements | [Vérifier et apprendre](references/accroches.md#vérifier-et-apprendre) |
 | « Comme le lancement Farut » ou « fais toute la série en parallèle » | [Découpage, quatre directions artistiques, moteurs et production par lots](references/creation.md) |
 | Filmer l’interface ou récupérer des clips | [Sources et captures](references/images.md) |
 | Corriger une réplique, ajouter une voix, sous-titrer | [Prises et alignement](references/voix.md), [musique et bruitages](references/musique-et-son.md) |

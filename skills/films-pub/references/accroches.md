@@ -33,6 +33,26 @@ haute et choisir celle dont on comprend le plus vite l’enjeu, dont l’image a
 et qui se distingue du dernier épisode. Consigner en une ligne le choix et la raison. Si deux pistes restent
 proches, comparer deux débuts courts avec la même suite. Garder les essais en interne sauf demande de variantes.
 
+## Tutos courts Farut
+
+Consacrer une des trois pistes à une frustration précise. Nommer ce que le joueur répète, risque de perdre
+ou doit surveiller. À preuve égale, privilégier l’ouverture qu’il comprend sans connaître Farut.
+« My favorite thing about Autopilot » suppose déjà un intérêt pour l’outil. « Doing the same SBC over
+and over? » parle à quiconque refait ce défi.
+
+### Exemple en anglais pour les modèles d’équipe
+
+1. **Première image.** Afficher « SAME SBC EVERY DAY? » avec **SBC** en grand sur une équipe qui se
+   recompose. Faire le test à 360 × 640, son coupé, dès la première image du MP4 puis sur la couverture
+   recadrée dans la grille. Le sujet et le problème doivent se comprendre sans lire la légende.
+2. **Voix et preuve.** « Building the same SBC squad every single day? » Puis « Turn it into a template. »
+   Montrer le modèle, la composition et la règle réutilisable. Si la prise montre seulement le réglage,
+   s’en tenir à ce geste.
+3. **Abonnement.** Une fois la réponse donnée, proposer une seule action. Si l’épisode suivant est prévu
+   et vérifié, essayer « Follow for part two. I’ll show you how to get five free SBC calculations a day. »
+   Sans suite confirmée, préciser le bénéfice récurrent de la série, par exemple « Follow for more ways
+   to save time on SBCs. » Conserver l’appel demandé si l’objectif du film est différent.
+
 ## Mettre l’idée en mouvement
 
 - **Premier plan.** Parler comme quelqu’un qui vient de vivre la situation. Montrer l’objet du doute dès
@@ -64,7 +84,7 @@ Un changement de police seul ne transforme pas la question posée au public.
 
 | Sujet | Départ et résolution possibles |
 | --- | --- |
-| Farut · Autopilot | “My favorite thing about Autopilot? When it stops.” Couper la boucle sonore sur « stops » et cadrer la condition d’arrêt cochée. Présenter l’option Prime. |
+| Farut · Autopilot | “Doing the same SBC over and over?” Afficher **SBC** dès le départ. Faire tourner les flèches, puis couper la boucle sonore sur la condition d’arrêt cochée. Présenter l’option Prime. |
 | Farut · Bulk Open | “Open the packs. Keep every card.” Marquer une pause sur les trois choix, puis isoler « Keep all » et suivre le trajet des doublons. Éviter tout décompte de clics sans parcours filmé. |
 | Vodmora | “What disappeared on the replay?” Même action deux fois, avec et sans la foule. Maintenir la musique et montrer le réglage du son du clip. Ajouter un repère visuel pour la lecture muette. |
 | SpotXI | “Which position would you put him in?” Faire choisir sur les statistiques, puis retourner la carte. Indiquer période, compétition et éventuelles données de démonstration. |
@@ -77,11 +97,21 @@ pour repérer une promesse illisible, écouter seul pour détecter un ton public
 puis vérifier ensemble le mot, le geste et l’impact. Dans le rendu final, relever l’instant réel de la preuve.
 Si le spectateur doit écouter tout un mode d’emploi avant de comprendre le premier plan, remonter la preuve.
 
-Si une analyse de performance est demandée et les données accessibles, contrôler d’abord la lecture du
-fichier diffusé. Un gel ou une fin tronquée fausse le diagnostic. Comparer les courbes de rétention avant
-et après la révélation et le passage à l’action visé, à exposition comparable. Pour isoler le début,
-garder la suite, le public et la durée comparables. Deux publications organiques différentes ne démontrent
-pas un effet causal. Aucun essai public sans autorisation.
+Pour un bilan, vérifier la lecture de la publication réelle, y compris sa fin. Un gel ou une coupure
+fausse la comparaison. Distinguer le texte de la première image, la phrase entendue et la légende publiée.
+
+- **Portée.** Relever l’heure de publication et celle de chaque mesure. Comparer à âge égal si possible.
+  Entre deux relevés communs, comparer les vues gagnées sur cet intervalle et préciser l’avance éventuelle
+  d’une vidéo plus ancienne.
+- **Rétention.** Si les courbes sont disponibles, regarder où les spectateurs partent par rapport au premier
+  geste, à la réponse et à l’appel final. Les seuls compteurs de vues ne permettent pas de le savoir.
+- **Abonnements.** Quand le réseau les attribue à chaque vidéo, comparer les nouveaux abonnés pour
+  1 000 vues sur la même période. Sinon, deux relevés indiquent seulement la variation nette du compte.
+  Un total stable peut masquer des arrivées et des départs.
+
+Traiter une avance comme une piste à retester. Pour isoler l’accroche, garder la suite, la durée et
+l’appel final identiques. Tester séparément la raison de s’abonner. Deux publications organiques différentes
+ne démontrent pas un effet causal. Aucun essai public sans autorisation.
 
 ## Ce que les recherches permettent de tester
 

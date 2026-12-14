@@ -52,14 +52,17 @@ ou [HyperFrames](hyperframes.md). Garder les gestes, la profondeur et l’éclai
    Une navigation expliquée mérite souvent 25 à 30 s. Pour Farut, montrer le chemin, laisser lire le réglage
    et montrer son effet. Mesurer les prises avant de verrouiller la grille. Ne pas étirer un logo pour durer.
 3. Avant les voix, aligner dans le manifeste [les ouvertures retenues](accroches.md) dans l’ordre prévu.
-   Comparer première réplique, premier geste, question et réponse. Si deux épisodes restent interchangeables
-   en changeant le nom du produit, reprendre le moins précis. Tester le pilote le plus contraignant et préparer
-   en parallèle les ressources des autres épisodes.
+   Comparer la situation du public, le mot lisible dès la première image, la réplique, le geste et la réponse.
+   Si deux épisodes restent interchangeables en changeant le nom du produit, reprendre le moins précis.
+   Pour une série qui vise les abonnements, noter la raison de revenir et l’épisode qui la concrétise.
+   Tester le pilote le plus contraignant et préparer en parallèle les ressources des autres épisodes.
 4. Mettre les ressources communes en lecture seule pendant les rendus. Un dossier de travail, une chronologie
    et des pistes par épisode. Paralléliser préparation, synthèse et contrôles indépendants. Mesurer un premier
    rendu, puis limiter les rendus concurrents à la mémoire GPU/CPU et à l’espace disponibles. Si une délégation
    est demandée, répartir les épisodes ou métiers sans écrivains concurrents. Centraliser les envois.
 5. Contrôler chaque épisode jusqu’à sa fin. Relire le lot sur une planche de couvertures et dans l’ordre prévu.
+   Si un épisode annonce le suivant, vérifier que le calendrier et son contenu tiennent cette promesse,
+   notamment après une permutation.
    Produire couvertures, SRT, textes et calendrier selon les besoins. Une correction invalide les dérivés concernés,
    leur empreinte et toute copie distante antérieure. Refaire le contrôle avant de réutiliser un média.
    Tester la réouverture de l’archive depuis un dossier vierge.
