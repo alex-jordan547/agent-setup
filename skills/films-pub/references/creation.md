@@ -43,6 +43,27 @@ sur les mots et les écrans. Prévisualiser d’abord à petite taille et rendre
 Si le GPU manque, conserver le découpage avec les [blocs du moteur web](blocs-ajoutes.md)
 ou [HyperFrames](hyperframes.md). Garder les gestes, la profondeur et l’éclairage cohérents.
 
+## Rythme des tutos Farut
+
+Préparer la première et la dernière image côte à côte. Partir d’un [problème du joueur](accroches.md#tutos-courts-farut)
+et réserver le même objet pour la réponse. Voici un découpage de travail pour 28 s. Ajuster les temps aux
+prises et à la parole. Un épisode plus simple peut se passer du deuxième détail.
+
+| Temps | Décision de montage |
+| --- | --- |
+| 0–2 s | Afficher le mot clé en grand sur la vraie carte, le prix ou les deux choix. Faire comprendre l’enjeu sans son. |
+| 2–5 s | Révéler le bénéfice qui surprend. Pour une alerte, le joueur peut quitter la Web App. |
+| 5–12 s | Suivre un seul geste dans l’interface et garder son résultat lisible. Signaler les conditions d’accès. |
+| 12–17 s | Relancer l’intérêt avec un détail qui change la décision. Par exemple, la carte surveillée peut manquer au club. Montrer la preuve disponible. |
+| 17–23 s | Laisser vérifier le résultat ou le réglage final. Régler ici les prérequis, exceptions et conseils de dépannage. |
+| 23–26 s | Répondre dans les mots du joueur. Faire apparaître le logo progressivement à côté de la preuve. Proposer une seule suite utile, éventuellement à l’écran pendant la voix. |
+| 26–28 s | Laisser finir la phrase et la [signature musicale](musique-et-son.md#signature-farut). Ramener l’objet au cadrage initial pour la relecture. |
+
+Pour une série, annoncer le prochain geste concret une fois la réponse donnée. Par exemple, afficher
+“Follow for the SBC template setup” si ce tuto est bien prévu. Si la phrase déborde, raccourcir le texte
+ou déplacer l’appel dans la légende. Garder la dernière syllabe entière et le temps de lire la réponse.
+Le film doit aussi se comprendre après une seule lecture. [Vérifier le raccord](rendu-et-controle.md#relire-la-boucle).
+
 ## Série de Shorts
 
 1. Créer un manifeste local avec un identifiant stable par sujet. Pour chacun, lier angle, source, fenêtre de
@@ -52,7 +73,8 @@ ou [HyperFrames](hyperframes.md). Garder les gestes, la profondeur et l’éclai
    Une navigation expliquée mérite souvent 25 à 30 s. Pour Farut, montrer le chemin, laisser lire le réglage
    et montrer son effet. Mesurer les prises avant de verrouiller la grille. Ne pas étirer un logo pour durer.
 3. Avant les voix, aligner dans le manifeste [les ouvertures retenues](accroches.md) dans l’ordre prévu.
-   Comparer la situation du public, le mot lisible dès la première image, la réplique, le geste et la réponse.
+   Comparer la situation du public, le mot lisible dès la première image, la réplique, le geste, la réponse
+   et le raccord final. Pour les tutos Farut, préparer les animations en 60 i/s dès le départ.
    Si deux épisodes restent interchangeables en changeant le nom du produit, reprendre le moins précis.
    Pour une série qui vise les abonnements, noter la raison de revenir et l’épisode qui la concrétise.
    Tester le pilote le plus contraignant et préparer en parallèle les ressources des autres épisodes.
@@ -66,6 +88,8 @@ ou [HyperFrames](hyperframes.md). Garder les gestes, la profondeur et l’éclai
    Produire couvertures, SRT, textes et calendrier selon les besoins. Une correction invalide les dérivés concernés,
    leur empreinte et toute copie distante antérieure. Refaire le contrôle avant de réutiliser un média.
    Tester la réouverture de l’archive depuis un dossier vierge.
+6. Après publication, [relier les résultats au montage](accroches.md#vérifier-et-apprendre) quand les
+   statistiques sont accessibles. Relire le dernier bilan avant de choisir l’ouverture du prochain épisode.
 
 ## Déclinaisons
 

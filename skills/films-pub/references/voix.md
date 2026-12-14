@@ -37,6 +37,9 @@ python3 tools/vo_fr.py <film>-fr/audio/vo [--redo Charon,Orus]     # VO_FR_MODEL
 
 ## Maquette à faire écouter avant le montage
 
+Utiliser `0` pour `stopBeat` afin de terminer la maquette en fondu. Pour juger la [signature Farut](musique-et-son.md#signature-farut),
+écouter le mix réel de `scripts/mix.py` avec la dernière phrase et le début suivant.
+
 ```bash
 ~/.cache/films-pub/venv/bin/python tools/vo_preview.py <film> revue/voix-off-maquette.m4a <bpm> <offset> <stopBeat> <beats>
 ```

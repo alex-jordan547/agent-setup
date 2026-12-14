@@ -28,7 +28,8 @@ Quand une carte vient d’un pack, préciser le coût que l’historique lui att
 du pack. Remplacer les pistes impossibles à filmer. Identifier tout calcul illustratif comme tel.
 
 Pour chaque piste, noter dans le scénario la réplique, le premier plan, le son ou la pause, ce qu’on attend,
-la preuve et son instant prévu. Écarter toute promesse trompeuse ou sans réponse. Lire les autres à voix
+la preuve et son instant prévu. Écrire aussi la dernière réplique et le plan qui répond au premier.
+Écarter toute promesse trompeuse ou sans réponse. Lire les autres à voix
 haute et choisir celle dont on comprend le plus vite l’enjeu, dont l’image apporte le plus à la phrase
 et qui se distingue du dernier épisode. Consigner en une ligne le choix et la raison. Si deux pistes restent
 proches, comparer deux débuts courts avec la même suite. Garder les essais en interne sauf demande de variantes.
@@ -39,6 +40,20 @@ Consacrer une des trois pistes à une frustration précise. Nommer ce que le jou
 ou doit surveiller. À preuve égale, privilégier l’ouverture qu’il comprend sans connaître Farut.
 « My favorite thing about Autopilot » suppose déjà un intérêt pour l’outil. « Doing the same SBC over
 and over? » parle à quiconque refait ce défi.
+
+Comparer la première image, la phrase entendue et le début de la légende. Si seule la légende nomme
+le joueur, le prix ou le délai qui fait tout l’intérêt du sujet, remonter ce détail dans le premier plan.
+Faire reconnaître Farut par le cadre noir, l’accent or et le geste sur la vraie interface avant le logo.
+
+| Sujet | Premier plan et voix | Réponse et raccord |
+| --- | --- | --- |
+| Price Alerts | Carte 92 et prix lisibles dès le départ. “Still checking Mbappé’s price every five minutes?” | Montrer Prime, le seuil et Phone. Traiter les notifications avant la conclusion. “You can close the Web App.” Revenir à la même carte. Ne simuler aucun envoi. |
+| Today | Afficher ensemble **1 HOUR** et **9 DAYS**. “Which one would you do first?” | Cadrer Ending soon. “This objective has one hour. That’s the one I’d do first.” Ramener le compteur à sa position initiale. Indiquer que les délais viennent de la démo. |
+| Token Store | Montrer le solde et le prix. “You might already have enough tokens for Pato.” | Comparer les montants réellement capturés et révéler le solde prévu avant achat. Réutiliser le jeton initial. Distinguer aperçu et achat effectué. |
+
+Une question peut évoquer une habitude. Une affirmation d’urgence comme “You’re about to miss this
+objective” exige de connaître l’échéance et la situation du joueur. Avec une archive, faire deviner le
+délai visible. Écarter toute urgence périmée ou supposée.
 
 ### Exemple en anglais pour les modèles d’équipe
 
@@ -103,11 +118,18 @@ fausse la comparaison. Distinguer le texte de la première image, la phrase ente
 - **Portée.** Relever l’heure de publication et celle de chaque mesure. Comparer à âge égal si possible.
   Entre deux relevés communs, comparer les vues gagnées sur cet intervalle et préciser l’avance éventuelle
   d’une vidéo plus ancienne.
-- **Rétention.** Si les courbes sont disponibles, regarder où les spectateurs partent par rapport au premier
-  geste, à la réponse et à l’appel final. Les seuls compteurs de vues ne permettent pas de le savoir.
+- **Rétention.** Relever les premières secondes disponibles, le premier décrochage marqué et le passage
+  de la réponse au logo. Relier chaque instant au plan, à la phrase et au son. Comparer les taux de
+  complétion à durée et réseau comparables. Relever les revisionnages quand le réseau les distingue.
+  Les vues et la durée moyenne seules ne donnent ni la courbe ni le nombre de relectures.
 - **Abonnements.** Quand le réseau les attribue à chaque vidéo, comparer les nouveaux abonnés pour
   1 000 vues sur la même période. Sinon, deux relevés indiquent seulement la variation nette du compte.
   Un total stable peut masquer des arrivées et des départs.
+
+Quand les résultats d’une publication sont accessibles, consigner dans le manifeste local une observation
+horodatée, une hypothèse et une modification pour l’épisode suivant. Exemple si la courbe chute au logo,
+essayer de faire entrer la marque sur le résultat encore visible. Marquer les données manquantes comme
+indisponibles. Une livraison en boîte de réception ne donne pas l’heure de publication publique.
 
 Traiter une avance comme une piste à retester. Pour isoler l’accroche, garder la suite, la durée et
 l’appel final identiques. Tester séparément la raison de s’abonner. Deux publications organiques différentes

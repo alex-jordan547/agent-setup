@@ -17,13 +17,45 @@ Les 5 dernières sont sans Content ID (vérifié page par page le 2026-11-15) ; 
 Maquettes voix + musique pour choisir : `film5-gauntlet/layout.py` (drop sur un mot) + `vo_preview.py` (fermer
 l'entrée standard de ffmpeg dans une boucle `while read` : `</dev/null`).
 
-Toujours `gain: -5.5`, `stopBeat` = arrêt net sur le logo. Le drop tombe sur le geste qui résout (« paste », le clic
-« Farut SBC », « go »), avec `cues: [[k, 'riser', .9], [k, 'drop', 1]]`.
+Partir de `gain: -5.5` et placer le drop sur le geste qui résout (« paste », le clic « Farut SBC »,
+« go »), avec `cues: [[k, 'riser', .9], [k, 'drop', 1]]`. Par défaut, laisser la musique accompagner
+la révélation du logo. Sans option de fin, le mixeur termine en fondu. Réserver `stopBeat` à une
+coupure franche choisie, par exemple pour reproduire un montage validé.
 
 Nouvelle musique : Pixabay, vérifier sur la page du morceau l'absence du bouclier « Content ID Registered » (sinon
 YouTube et Instagram réclament la vidéo). Électro propre ou phonk, 110 à 140 BPM. Mesurer le tempo et le drop :
 `python scripts/beat_grid.py audio/music.mp3 --bpm <bpm> --window 40`. Lyria (Gemini) : 3 et 3.5 refusés sur la clé
 gratuite, le lit RealTime a été jugé « merdique » : ne pas y revenir sans le lui demander.
+
+## Signature Farut
+
+Pour les nouveaux tutos Farut avec musique, reprendre le motif des essais Today et Price Alerts.
+Deux notes montent d’une quarte, à un demi-temps d’intervalle. La percussion s’efface puis la seconde
+note résonne avec une basse douce. Donner à chaque autre marque sa propre conclusion.
+
+1. Sur la dernière phrase, faire apparaître la marque pendant que le résultat reste lisible.
+   Réserver environ une seconde après le dernier mot pour les notes. Ne pas ajouter de carton silencieux.
+2. Dans `spec.music` ou l’objet `music` du JSON local, retirer `stopBeat` et régler `farutSignatureHz`
+   sur la fréquence de la **note d’arrivée** adaptée au dernier accord. Les essais utilisent 392 Hz
+   (ré–sol) et 659,25 Hz (si–mi). Vérifier l’accord à l’oreille sur la portion réellement utilisée.
+   Le générateur Farut propose 392 Hz, à réaccorder après un changement de musique ou de durée.
+3. `scripts/mix.py` synthétise les notes sur la piste musicale et affiche leurs instants. La première
+   tombe sur un temps à environ une seconde de la fin. Vérifier que la voix est terminée
+   et caler le geste final sur ces repères. Fournir de la musique jusqu’à la fin du film. Le mixeur
+   désactive par défaut `logo_hit` pour ce motif. Écarter aussi les impacts déjà intégrés aux pistes.
+4. `--no-music` enlève le motif et sa résonance. Conserver les sons du geste et la voix demandée.
+   Pour une composition qui contient déjà sa signature, omettre `farutSignatureHz`. Pour un ancien
+   projet, exporter la chronologie et employer le mixeur actuel. Les copies locales de `mix-offline.py`
+   peuvent encore couper la musique au logo et ignorer la signature.
+
+Exemple pour le moteur web ou la valeur de `music` dans le JSON d’un film Farut avec une piste calée à zéro.
+
+```json
+{"file": "audio/music.mp3", "offset": 0, "gain": -5.5, "farutSignatureHz": 392}
+```
+
+Pour juger une fin sèche, comparer les dernières secondes à volume égal, avec la même voix.
+Écouter le dernier mot, la décroissance et le redémarrage. Vérifier le [MP4 encodé](rendu-et-controle.md#relire-la-boucle).
 
 ## Film long : la musique taillée à la mesure
 
@@ -65,7 +97,7 @@ qui apparaissent vite). `slash` n'est pas en cause.
 ## Mixage sur une chronologie locale
 
 Sur le moteur web, régler `spec.music` sur le tempo mesuré. Avec une composition originale, décommenter
-par exemple `music: { file: 'audio/original.wav', offset: 0, stopBeat: 32, gain: -5.5 },` une fois la piste créée.
+par exemple `music: { file: 'audio/original.wav', offset: 0, gain: -5.5 },` une fois la piste créée.
 Le modèle de démarrage a 42 temps à 168 BPM. Adapter ensemble son tempo, ses scènes et la durée de la musique.
 
 Pour un montage par code hors du moteur web, exporter un JSON au lieu d’ouvrir le navigateur.

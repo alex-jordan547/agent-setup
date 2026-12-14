@@ -29,7 +29,8 @@ clearest grid and the biggest rise. Then choose `music.offset` so the drop lands
 
 - `--window` fits only the stretch the film uses: generated music can drift, and the film only needs that
   stretch to be exact. Without `--bpm` the tool can lock to half or two thirds of the tempo.
-- `music.stopBeat` cuts the music dead on a beat (the logo hit); without it the music fades at the end.
+- The default is a fade. Use [the Farut motif](musique-et-son.md#signature-farut) for musical Farut shorts.
+  Reserve `music.stopBeat` for a deliberate hard cut.
 - `music.gain` (dB, default -3.5) sets the bed under the effects.
 
 ## 2. The sound kit

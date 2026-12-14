@@ -10,7 +10,7 @@ export default {
   palette: { bg: '#0B1020', paper: '#F3EEE3', accent: '#FFC21A', hot: '#FF8A1F', ink: '#14120E' },
   hud: 'MY FILM  ·  TEASER', hudOut: [65, 67],        // corner brackets, frame counter, REC, timecode; false hides it
   logo: 'logo.svg',                                   // optional; without it the Logo block types a wordmark
-  music: { file: 'audio/music.mp3', offset: 7.95, stopBeat: 58, gain: -7 },   // offset: seconds into the track at beat 0
+  music: { file: 'audio/music.mp3', offset: 7.95, gain: -7 },   // offset: seconds into the track at beat 0
   sounds: { stomp: -1, hit: 1 },                      // level in dB per sound name (custom sounds, or retune a kit sound)
   cues: [[5.5, 'stomp', 1]],                          // extra sounds at beats: [beat, name, gain]
   scenes: [ [Block, startBeat, endBeat, options], ... ],
@@ -151,8 +151,8 @@ look soft at 4K.
 `{ mark: ['id', ...], word: ['id', ...], tagline: 'Motion design, written in code.', small: 'MADE WITH ...', wordmark: 'NAME', width: 840 }`.
 A line, a slash and a hit on beat 1 of the block; the SVG's `mark` paths drop in one by one and its `word`
 paths wipe on (without ids the whole logo wipes on; without a logo file `wordmark` is typed); the tagline
-and small line follow; then a slow push, drifting particles and a light sweep until the end. The music
-should stop dead on beat 1 of this block (`music.stopBeat`).
+and small line follow, with a slow push, drifting particles and a light sweep until the end.
+Let the music resolve under the wordmark. For Farut, use the [two-note ending](musique-et-son.md#signature-farut).
 
 ## Writing a custom block
 

@@ -8,7 +8,7 @@ export default {
   bpm: 168, beats: 42, fps: 60,           // set bpm to the music's measured tempo (scripts/beat_grid.py)
   palette: { bg: '#0D0F14', paper: '#F2F0EA', accent: '#3D7BFF', hot: '#1F5BFF', ink: '#12141A' },   // REPLACE: brand colours
   hud: 'PRODUCT  ·  LAUNCH', hudOut: [39, 41],
-  // music: { file: 'audio/music.mp3', offset: 0, stopBeat: 32 },   // after beat_grid.py: offset puts the drop where you want it
+  // music: { file: 'audio/music.mp3', offset: 0, gain: -5.5 },   // align the drop and check the final chord
   sounds: { hit: null },
   cues: [],
 
@@ -35,7 +35,7 @@ export default {
       { at: 27, style: 'cut', text: 'YOURS.', ground: 'paper', size: 480, fx: 'beat' },
       { at: 28, style: 'cut', text: 'NOW.', color: 'accent', size: 620, rot: -5, rgb: true, fx: 'beat' },
     ], exit: { type: 'flash', at: 30 } }],
-    // the end card; the music stops on its first beat (music.stopBeat = 32)
+    // Let the logo reveal overlap the closing phrase. Leave room for the last musical beat.
     [Logo, 31, 42, { wordmark: 'PRODUCT', tagline: 'One line that says what it does.', small: 'AVAILABLE NOW' }],
   ],
   captions: [],

@@ -41,6 +41,33 @@ $P $K/finish.py ../<film>-916 --video ../<film>-916/out/video_916.mp4 --audio ou
   de bureau en 360×640 ×3, sinon Google sert la mise en page mobile à marges de 24 px. Le `clip` de
   `Page.captureScreenshot` est en coordonnées du document (ajouter `scrollY`).
 
+## Relire la boucle
+
+Sur le MP4 encodé d’un Short, regarder deux lectures d’affilée à taille téléphone. Commencer en muet,
+puis écouter les huit dernières secondes et le retour au début en mono à vitesse normale.
+
+- **Début.** Peut-on nommer le problème dès l’image initiale et le bénéfice après quelques secondes ?
+- **Milieu.** Peut-on refaire le geste et distinguer un réglage, une simulation et un résultat observé ?
+- **Fin.** La dernière phrase répond-elle à la première ? Le logo arrive-t-il sans cacher la preuve ?
+  Si l’objectif est l’abonnement, la prochaine astuce annoncée justifie-t-elle de revenir ?
+- **Raccord.** Le dernier mot reste entier. Les notes se résorbent avant la reprise. Vérifier que le
+  regard retrouve le même objet sans saut involontaire, doublon de syllabe ou écran mort.
+
+Si un point échoue, corriger la réplique, le plan ou le mix concerné et rejouer le raccord. Pour une
+fin sèche, distinguer la phrase qui finit en dépannage, la coupure de musique et un éventuel gel
+du lecteur. Sur Today et Price Alerts, l’ancien montage laissait environ 1,4 s de silence après l’impact.
+`tools/versions.py` signale un silence terminal de 0,6 s ou plus sous −43 dB après encodage AAC.
+Pour tout autre export, contrôler le fichier livré avec la même mesure.
+
+```bash
+ffmpeg -hide_banner -nostats -i "$mp4" -vn -af 'silencedetect=n=-43dB:d=0.6' -f null -
+```
+
+Un silence intérieur ou une pause voulue peut servir le récit. Si le logo reste seul par accident,
+raccourcir la tenue ou reprendre la [fin musicale](musique-et-son.md#signature-farut). Vérifier chaque
+variante, y compris celle sans musique. En cas d’écart sur le réseau, comparer la lecture publique
+au master avant de juger la fin ou les résultats.
+
 ## Vérifier les fichiers effectivement livrés
 
 Pour tout moteur, contrôler dimensions, orientation, cadence, durée image et son, première et dernière image

@@ -1,15 +1,20 @@
-# vo_preview.py <film> <out.m4a> [bpm offset stopBeat beats]: music bed (spec offset, hard stop at beat 88) + voice-over at its starts, music ducked under the voice.
+# vo_preview.py <film> <out.m4a> [bpm offset stopBeat beats]: use 0 for a musical fade.
 import json, subprocess, sys, os, tempfile
 import numpy as np, soundfile as sf
 film, out = sys.argv[1], sys.argv[2]
-bpm, OFF, STOP, BEATS = (float(x) for x in (sys.argv[3:7] if len(sys.argv) > 6 else (138.99, 90.393, 88, 99)))
+bpm, OFF, STOP, BEATS = (float(x) for x in (sys.argv[3:7] if len(sys.argv) > 6 else (138.99, 90.393, 0, 99)))
 SR, BEAT = 48000, 60 / bpm; DUR = BEATS * BEAT
 N = int(DUR * SR)
 def load(path, ss=0, t=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(ss)] + (['-t', str(t)] if t else []) + ['-i', path, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-']
     return np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.float32).reshape(-1, 2)
 mus = np.zeros((N, 2), np.float32); m = load(f'{film}/audio/music.mp3', OFF, DUR); mus[:len(m)] = m[:N]
-stop = int(STOP * BEAT * SR); mus[stop:] *= np.exp(-np.arange(N - stop) / (.08 * SR))[:, None]
+if STOP:
+    stop = min(N, int(STOP * BEAT * SR))
+    mus[stop:] *= np.exp(-np.arange(N - stop) / (.08 * SR))[:, None]
+else:
+    fade = min(N, int(1.2 * SR))
+    mus[-fade:] *= np.linspace(1, 0, fade)[:, None]
 vo = np.zeros((N, 2), np.float32)
 for lid, text, start, *opt in json.load(open(f'{film}/audio/vo/lines.json')):
     a = load(f'{film}/audio/vo/{lid}.wav'); s = int(start * SR); vo[s:s + len(a)] += a[:N - s]

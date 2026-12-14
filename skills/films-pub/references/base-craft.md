@@ -49,8 +49,8 @@ against them. Each rule has a reason you can see on screen.
 
 ## Sound is half of the energy
 
-- Every cut has a sound: a hit on beats, a whoosh on whips, a key click per typed character, a pop per
-  element, a riser into the drop, a hard music stop on the logo hit.
+- Match sounds to the gesture. Use a whoosh on a whip or a riser into the drop. Keep the final word
+  clear and let the music resolve as the logo appears.
 - Hits must sit above the music: `mix.py` lists any that do not. Raise them in `spec.sounds` or lower
   `music.gain`; the music also ducks under every big hit.
 - A custom sound for the film's own joke (a footstep, a door knock, a bell) is worth more than another

@@ -17,7 +17,7 @@ export default {
   hud: 'FARUT  ·  SOLVEUR DE DCE', hudOut: [78, 80],
   camDrift: [.06, 1.2, 24],
   logo: 'logo.svg',
-  music: { file: 'audio/music.mp3', offset: 58.458, stopBeat: 71, gain: -5.5 },
+  music: { file: 'audio/music.mp3', offset: 58.458, farutSignatureHz: 349.23, gain: -5.5 },
   vo: { dir: 'audio/vo', lines: VO_LINES, over: 11, duckMusic: 8, duckSfx: 7 },
   sounds: { slash: 4, hit: null, impact: 1 },
   cues: [[20, 'riser', .9], [20, 'drop', 1]],

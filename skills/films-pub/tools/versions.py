@@ -23,13 +23,16 @@ def digest(path, kind):
                             '-map', '0:' + kind + ':0', '-c', 'copy', '-f', 'hash', '-']).strip()
 
 
-def loudness(path):
+def loudness(path, duration):
     # Decode both streams. Measure the encoded sound, including any overshoot from AAC.
     log = sp.run(['ffmpeg', '-hide_banner', '-nostdin', '-nostats', '-xerror', '-i', path,
-                  '-map', '0:v:0', '-map', '0:a:0', '-af', 'ebur128=peak=true:framelog=verbose',
+                  '-map', '0:v:0', '-map', '0:a:0', '-af', 'silencedetect=n=-43dB:d=0.6,ebur128=peak=true:framelog=verbose',
                   '-f', 'null', '-'], stderr=sp.PIPE, text=True)
     if log.returncode:
         raise SystemExit(log.stderr[-1500:])
+    gaps = re.findall(r'silence_end: ([\d.]+)\s*\|\s*silence_duration: ([\d.]+)', log.stderr)
+    if gaps and float(gaps[-1][0]) >= duration - .03:
+        print(f'{path.name}  [review trailing silence: {float(gaps[-1][1]):.2f}s]')
     summary = log.stderr.rsplit('Summary:', 1)[-1]
     level = re.search(r'I:\s+(-?[\d.]+) LUFS', summary)
     peak = re.search(r'Peak:\s+(-?[\d.]+) dBFS', summary)
@@ -100,7 +103,7 @@ def main():
                         or a['sample_rate'] != '48000' or a['channels'] != 2
                         or digest(target, 'v') != video_hash or digest(target, 'a') != audio_hash):
                     raise SystemExit(f'Check tracks and timing: {target}')
-                lufs, peak = loudness(target)
+                lufs, peak = loudness(target, length)
                 note = ' [review mix]' if peak > -1 or not -16 <= lufs <= -12 else ''
                 print(f'{target.name}  {length:g}s  {lufs} LUFS  {peak} dBTP{note}', flush=True)
                 h = hashlib.sha256()

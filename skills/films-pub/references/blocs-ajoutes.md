@@ -61,7 +61,7 @@ export default {
   title, bpm, beats, fps: 60,
   palette: { bg, paper, accent, hot, ink },          // Vodmora : rouge-rose #d61a57 ; Farut : or #E8C062 ou orange #FF5B2E
   hud: 'FARUT  ·  SBC SOLVER', hudOut: [78, 80], camDrift: [.06, 1.2, 24], logo: 'logo.svg',
-  music: { file: 'audio/music.mp3', offset, stopBeat, gain: -5.5 },   // arrêt net sur le logo
+  music: { file: 'audio/music.mp3', offset, farutSignatureHz: 392, gain: -5.5 },   // Farut uniquement, accorder au morceau
   vo: { dir: 'audio/vo', lines: VO_LINES, over: 11, duckMusic: 8, duckSfx: 7 },
   captions: VO_CAPTIONS (ou chunk(VO_CAPTIONS, max) de captions.js pour des lignes courtes),
   sounds: { slash: 4, hit: null, impact: 1 },        // hit MUET dans toute la série (« coups de katana »)

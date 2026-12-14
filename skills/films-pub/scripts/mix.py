@@ -63,7 +63,15 @@ MAP = {
     'rewind': [('rewind|whoosh_big|whoosh', 'onset', 0, -11)], 'suck': [('suck|riser', 'end', 0, -9)],
     'logo_hit': [('logo_hit|impact_big|impact', 'onset', 0, -3)],
 }
+m = info.get('music') or {}
+signature = m.get('farutSignatureHz')
 levels = info.get('sounds') or {}
+if signature is not None:
+    if not m.get('file') or m.get('stopBeat'):
+        raise SystemExit('Farut signature needs a music file and no stopBeat.')
+    if not isinstance(signature, (int, float)) or not 200 <= signature <= 1000:
+        raise SystemExit('Use the landing note in Hz (200 to 1000) for farutSignatureHz.')
+    levels.setdefault('logo_hit', None)
 N = int(dur * SR); sfx = np.zeros((N, 2), np.float32)
 def place(x, start, g):
     s = int(round(start * SR)); lo, hi = max(0, s), min(N, s + len(x))
@@ -91,18 +99,47 @@ for c in info['cues']:
             L = int(c['dur'] * SR); x = x[:L].copy(); fl = min(len(x), int(.25 * SR)); x[-fl:] *= np.linspace(1, 0, fl)[:, None]
         place(x, start, g)
 
+def farut_ending(bed, hz):
+    # Keep the rising fourth and timbre of the two trials, transposed to the final chord.
+    beat = max(0, round((info['dur'] - 1) / BEAT)) * BEAT
+    if info['dur'] - beat - BEAT / 2 < .42:
+        beat -= BEAT
+    start, end = round(beat * SR), round(info['dur'] * SR)
+    if start < 0 or len(bed) < start + round(.4 * SR):
+        raise SystemExit('Leave room for both Farut notes and extend the music through the final beat.')
+    print(f'Farut signature: {beat:.3f}s and {beat + BEAT / 2:.3f}s')
+    t = np.arange(end - start) / SR
+    # Ease the drums down before the first note. Keep the voice and effects independent.
+    fade_start = max(0, start - round(.27 * SR))
+    fade_end = start + round(.4 * SR)
+    ramp = (np.arange(fade_start, fade_end) - start) / SR
+    bed[fade_start:fade_end] *= np.interp(ramp, [-.27, 0, .16, .4], [1, .32, .19, 0])[:, None]
+    bed = np.pad(bed[:fade_end], ((0, end - fade_end), (0, 0)))
+    tail = np.zeros(len(t))
+    for delay, freq, level, decay in [(0, hz * .75, .26, .165), (BEAT / 2, hz, .29, .23),
+                                     (BEAT / 2, hz / 4, .17, .24)]:
+        u = np.maximum(0, t - delay)
+        phase = 2 * np.pi * freq * u
+        note = np.sin(phase) + .24 * np.sin(2.002 * phase) * np.exp(-15 * u)
+        amp = level * (1 - np.exp(-240 * u)) * np.exp(-u / decay)
+        tail += note * amp
+    tail *= np.clip((info['dur'] - beat - t) / .16, 0, 1)
+    bed[start:] += tail[:, None]
+    return bed
+
 music = np.zeros((N, 2), np.float32)
-m = info.get('music') or {}
 if m.get('file'):   # decoded even with --no-music: the voice is levelled against it, then it is dropped
     stop = m.get('stopBeat'); st = (stop * BEAT if stop else info['dur']) + .03
     mus = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(m.get('offset', 0)), '-t', f'{st:.4f}', '-i', os.path.join(a.film, m['file']), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], check=True, stdout=subprocess.PIPE).stdout
     mus = np.frombuffer(mus, np.float32).reshape(-1, 2).copy()
-    fi = int(.012 * SR); mus[:fi] *= np.linspace(0, 1, fi)[:, None]
-    if stop:   # a hard stop on the logo downbeat
+    fi = min(len(mus), int(.012 * SR)); mus[:fi] *= np.linspace(0, 1, fi)[:, None]
+    if signature is not None:
+        mus = farut_ending(mus, signature)
+    elif stop:   # intentional hard cut in an existing edit
         e = int((stop * BEAT + .015) * SR); mus = mus[:e]; fo = int(.02 * SR); mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
     else:
         fo = min(len(mus), int(1.2 * SR)); mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
-    music[:min(N, len(mus))] = mus[:N] * 10 ** ((m.get('gain', -3.5)) / 20)
+    music[:min(N, len(mus))] = mus[:N] * 10 ** (m.get('gain', -3.5) / 20)
 duck = np.ones(N, np.float32)
 for c in info['cues']:
     if levels.get(c['name'], 0) is None: continue
@@ -162,7 +199,9 @@ js = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
 print(f"raw mix: {js['input_i']} LUFS, normalising gain {a.lufs - float(js['input_i']):+.2f} dB")
 af = f"loudnorm=I={a.lufs}:TP=-1:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
 if a.gain is not None: af = f'volume={a.gain}dB,aresample=192000,alimiter=limit=0.891:level=false,aresample={SR}'   # true peaks limited at 192 kHz
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', af, '-ar', str(SR), '-t', f"{info['dur']:.4f}", out], check=True)
+# Trim after resampling. An output -t can truncate the last loudnorm block between whole seconds.
+af += f",aresample={SR},atrim=end_sample={round(info['dur'] * SR)}"
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', af, '-ar', str(SR), out], check=True)
 os.remove(tmp)
 print(f"{out}: {sum(count.values())} cues, loudness target {a.lufs} LUFS")
 if missing: print('no file for these sounds (their cues are silent):', ', '.join(sorted(missing)))

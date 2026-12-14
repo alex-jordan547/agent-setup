@@ -24,8 +24,8 @@ export default {
   hud: 'FARUT  ·  SBC SOLVER', hudOut: [78, 80],
   camDrift: [.06, 1.2, 24],
   logo: 'logo.svg',
-  // beat 0 = 58.458 s of the track, so its drop (68.458 s) lands on film beat 20; hard stop on the logo
-  music: { file: 'audio/music.mp3', offset: 58.458, stopBeat: 71, gain: -5.5 },
+  // The drop lands on beat 20. The closing C–F echoes the harmony at 97.958 s.
+  music: { file: 'audio/music.mp3', offset: 58.458, farutSignatureHz: 349.23, gain: -5.5 },
   vo: { dir: 'audio/vo', lines: VO_LINES, over: 11, duckMusic: 8, duckSfx: 7 },
   sounds: { slash: 4, hit: null, impact: 1 },   // hit muted in the whole series
   cues: [[20, 'riser', .9], [20, 'drop', 1]],

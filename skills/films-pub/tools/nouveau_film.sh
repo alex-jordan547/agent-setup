@@ -37,6 +37,8 @@ case $B in
 esac
 music='s|// music:|music:|'
 if [[ $M == - ]]; then music='s|audio/music.mp3|audio/original.wav|'; fi
+if [[ $B == farut ]]; then music+='; s|offset: 0,|offset: 0, farutSignatureHz: 392,|'; fi
 sed -e "s/Product/$brand/g" -e "s/PRODUCT/${(U)brand}/g" \
     -e "s/3D7BFF/$accent/g" -e "s/1F5BFF/$hot/g" -e "$music" $S/examples/starter/spec.js > $D/spec.js
 echo "Film prêt dans $D ($B). Adapter spec.js, le tempo et la palette avant le rendu."
+if [[ $B == farut ]]; then echo "Accorder farutSignatureHz à la dernière mesure et finir la voix avant les deux notes."; fi

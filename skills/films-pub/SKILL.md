@@ -1,6 +1,6 @@
 ---
 name: films-pub
-description: "Créer ou adapter les films de lancement, démos produit, TikToks, Reels et Shorts de Farut, Vodmora, SpotXI et Peerbeta. Décortiquer une référence, écrire et comparer des accroches, monter avec captures Dia, animations par code, voix et musique. Produire des séries en parallèle, exporter en 9:16 ou 16:9 et gérer Postiz sur demande."
+description: "Créer ou adapter les films de lancement, démos produit, TikToks, Reels et Shorts de Farut, Vodmora, SpotXI et Peerbeta. Décortiquer une référence, travailler accroches, fins et rétention, monter avec captures Dia, animations par code, voix et musique. Produire des séries en parallèle, exporter en 9:16 ou 16:9 et gérer Postiz sur demande."
 ---
 
 # Films de lancement et contenus sociaux
@@ -15,14 +15,17 @@ Lire les règles de marque dans `references/prive.md` si présent (local, hors G
 [la méthode](references/methode.md). Quand l’ouverture reste à écrire, [comparer trois accroches](references/accroches.md)
 par film avant de fixer le script, la voix et le montage. Respecter les ouvertures déjà validées.
 
-Pour les tutos courts Farut, partir d’une frustration précise du joueur. Afficher le mot qu’il reconnaît
-en grand dès la première image. Si le but est de gagner des abonnés, donner une raison concrète de revenir
-après avoir montré la solution. [Exemple et contrôle sur téléphone](references/accroches.md#tutos-courts-farut).
+Pour un tuto court Farut, écrire ensemble [l’accroche et sa réponse](references/accroches.md#tutos-courts-farut).
+Nommer en grand le problème du joueur dès la première image, même sans son. Prévoir [la démonstration et le retour au début](references/creation.md#rythme-des-tutos-farut)
+avant la voix. Pour gagner des abonnés, donner une raison de revenir après la preuve. Faire entrer le logo pendant la dernière
+phrase, puis laisser résonner [les deux notes Farut](references/musique-et-son.md#signature-farut) dans les
+versions musicales. [Relire la boucle](references/rendu-et-controle.md#relire-la-boucle) sur le fichier livré.
 
 | Demande | Point de départ |
 | --- | --- |
 | « Qu’est-ce qu’on a sorti et jamais montré ? » | [Repérage et preuves](references/methode.md#repérage) |
 | Décortiquer une vidéo, trouver une accroche ou renforcer un début | [Écriture, mise en scène et psychologie de l’attention](references/accroches.md) |
+| Fin sèche, logo, musique coupée ou raccord au premier plan | [Signature et mixage](references/musique-et-son.md#signature-farut), [contrôle de la fin](references/rendu-et-controle.md#relire-la-boucle) |
 | Comparer deux versions ou suivre les vues et les abonnements | [Vérifier et apprendre](references/accroches.md#vérifier-et-apprendre) |
 | « Comme le lancement Farut » ou « fais toute la série en parallèle » | [Découpage, quatre directions artistiques, moteurs et production par lots](references/creation.md) |
 | Filmer l’interface ou récupérer des clips | [Sources et captures](references/images.md) |
